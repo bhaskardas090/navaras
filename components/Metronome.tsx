@@ -13,9 +13,8 @@ import HandStage from "./HandStage";
 import TalaSoon from "./TalaSoon";
 import { TabsLock } from "./Tabs";
 
-/** Systems whose talas are shown; the rest show "coming soon" until theirs are added. Odissi's talas are
- * written below but hidden for now: add "odissi" here to show them again. */
-const READY: MusicSystem[] = ["hindustani", "carnatic", "simple"];
+/** Systems whose talas are shown; the rest show "coming soon" until theirs are added. */
+const READY: MusicSystem[] = ["hindustani", "carnatic", "odissi", "simple"];
 
 type Tala = {
   name: string;
@@ -173,7 +172,7 @@ function gati(jatiIndex: number, gatiIndex: number): Tala {
 
 /**
  * Odissi's traditional talas, from the Navaras notes: each bhaga starts with a clap, or a wave (0),
- * then finger counts from the little finger. The tabla plays each tala's dharana.
+ * then finger counts from the little finger. The Mardala plays each tala's dharana.
  */
 const odissi = (name: string, groups: number[], marks: string[], dharana: string): Tala => ({
   name,
@@ -291,15 +290,11 @@ const VOICES: Record<Drum, { value: Voice; label: string; hint: string }[]> = {
     { value: "hands", label: "Hand claps", hint: "Clap, finger and wave sounds" },
     { value: "sollu", label: "Sollukattu", hint: "The sollu recited, with the mridangam" },
   ],
+  mardala: [
+    { value: "drum", label: "Mardala", hint: "The dharana on the Mardala" },
+    { value: "hands", label: "Hand claps", hint: "Clap, finger and wave sounds" },
+  ],
 };
-/**
- * Odissi's sound is called Mardala; until there are good Mardala recordings, its dharana is played
- * with the tabla strokes. No Tatkar.
- */
-const ODISSI_VOICES: { value: Voice; label: string; hint: string }[] = [
-  { value: "drum", label: "Mardala", hint: "The dharana on the Mardala" },
-  { value: "hands", label: "Hand claps", hint: "Clap, finger and wave sounds" },
-];
 
 /**
  * Laya: how many bols fall in each beat. The hands keep the beat at the chosen tempo; at 2× the theka
@@ -717,7 +712,7 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
   }
 
   // The scheduler reads these on every tick, so changes apply from the next beat without a restart.
-  const drum: Drum | null = system === "hindustani" ? "tabla" : system === "carnatic" ? "mridangam" : system === "odissi" ? "tabla" : null;
+  const drum: Drum | null = system === "hindustani" ? "tabla" : system === "carnatic" ? "mridangam" : system === "odissi" ? "mardala" : null;
   // Hand claps are offered for Carnatic only: coming to Hindustani with them chosen, play the tabla.
   if (system === "hindustani" && voice === "hands") setVoice("drum");
   // Tatkar and Padhant are Hindustani only.
@@ -1309,7 +1304,7 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
               </label>
               {drum && (
                 <div className="tala-player__sound" role="group" aria-label="Sound">
-                  {(system === "odissi" ? (saptaOdissi ? ODISSI_VOICES.filter((v) => v.value === "hands") : ODISSI_VOICES) : VOICES[drum]).map((v) => {
+                  {(saptaOdissi ? VOICES.mardala.filter((v) => v.value === "hands") : VOICES[drum]).map((v) => {
                     const soon = (recitesTheka(v.value) && !THEKAS[tala.name]) || (v.value === "sollu" && !sollu);
                     return (
                       <button
@@ -1421,6 +1416,16 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
           <p className="metronome__status" aria-live="polite">
             {`${playing ? `Cycle ${cycle} · ` : ""}${bpm} beats a minute${kalas ? `, kept the same through all three ${system === "carnatic" ? "kalas" : "laykaris"}` : ` at ${speedNow.label}: ${speedNow.hint.toLowerCase()}`}.${playing ? " Press Stop to change anything." : " Press Play to start."}`}
           </p>
+          {drum === "mardala" && !saptaOdissi && (
+            // The player's permission to use these strokes comes with this credit.
+            <p className="metronome__status">
+              Mardala played by{" "}
+              <a href="https://www.youtube.com/watch?v=HfApANmK3a0" target="_blank" rel="noopener noreferrer">
+                Sibasankar Satapathy
+              </a>
+              .
+            </p>
+          )}
         </>
       )}
     </div>
