@@ -4129,6 +4129,19 @@ body:has(.reader) .site-footer {
   color: var(--muted);
   font-size: 14px;
 }
+/* The credit of the player whose recording a drum uses. */
+.metronome .metronome__credit {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--gold-soft) 22%, transparent);
+  font-size: 15px;
+}
+.metronome .metronome__credit a {
+  color: var(--maroon, #7a1f3d);
+  font-weight: 600;
+}
 @media (max-width: 540px) {
   .metronome { padding: 14px; }
   .metronome__beat { width: 46px; height: 50px; }

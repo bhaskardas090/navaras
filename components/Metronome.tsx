@@ -188,8 +188,8 @@ const ODISSI: Tala[] = [
   odissi("Ardha Jhampa", [2, 3], ["X", "2"], "Dhati Naam Dhage Dhati Naam"),
   odissi("Khemta", [3, 3], ["X", "0"], "Dha Ti NDa Ta Ti NDa"),
   odissi("Rupak", [2, 4], ["X", "2"], "Dha Kadataka Dha Kadataka Dhin Ta"),
-  odissi("Tripata", [3, 2, 2], ["X", "2", "3"], "Dhai Tathin Daka Tathin Daka Tathin Daka"),
-  odissi("Jhampa", [2, 3, 2, 3], ["X", "2", "0", "3"], "Dhati Naam Dhaka Dhati Naam Tathi Naam Taka Dhati Naam"),
+  odissi("Tripata", [3, 2, 2], ["X", "2", "3"], "Dhei Tathi Naam Tathi Naam Tathi Naam"),
+  odissi("Jhampa", [2, 3, 2, 3], ["X", "2", "0", "3"], "Dhi Naam Dhi Dhi Naam Ti Naam Dhi Dhi Naam"),
   // The notes give no hand marking for Addatali: each bhaga is taken to open with a clap.
   odissi("Addatali", [4, 3, 4, 3], ["X", "2", "3", "4"], "Dha Dha Dhi Na Dha Dhi Na Dha Kadataka Dhi Na Tā Dhi Na"),
   odissi("Adi", [4, 4, 4, 4], ["X", "2", "0", "3"], "Dhei Tathi Naka Thini Naka Thini Naka Thini Tei Tathi Naka Thini Naka Thini Naka Thini"),
@@ -1418,12 +1418,15 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
           </p>
           {drum === "mardala" && !saptaOdissi && (
             // The player's permission to use these strokes comes with this credit.
-            <p className="metronome__status">
+            <p className="metronome__credit">
               Mardala played by{" "}
-              <a href="https://www.youtube.com/watch?v=HfApANmK3a0" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.youtube.com/@shivshankarmusicpercussion6243" target="_blank" rel="noopener noreferrer">
                 Sibasankar Satapathy
               </a>
-              .
+              , used with permission.{" "}
+              <a href="https://www.youtube.com/watch?v=HfApANmK3a0" target="_blank" rel="noopener noreferrer">
+                Watch the original video
+              </a>
             </p>
           )}
         </>
