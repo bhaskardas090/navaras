@@ -171,7 +171,7 @@ function gati(jatiIndex: number, gatiIndex: number): Tala {
 /* ---------- Odissi ---------- */
 
 /**
- * Odissi's traditional talas, from the Navaras notes: each bhaga starts with a clap, or a wave (0),
+ * Odissi's 17 talas, from the Navaras notes and "The Classicality of Odishi Music" (pp. 353–354): each bhaga starts with a clap, or a wave (0),
  * then finger counts from the little finger. The Mardala plays each tala's dharana.
  */
 const odissi = (name: string, groups: number[], marks: string[], dharana: string): Tala => ({
@@ -184,32 +184,25 @@ const odissi = (name: string, groups: number[], marks: string[], dharana: string
 });
 
 const ODISSI: Tala[] = [
-  odissi("Ekatali", [4], ["X"], "Ta Tathi Naka Thini"),
-  odissi("Ardha Jhampa", [2, 3], ["X", "2"], "Dhati Naam Dhage Dhati Naam"),
-  odissi("Khemta", [3, 3], ["X", "0"], "Dha Ti NDa Ta Ti NDa"),
-  odissi("Rupak", [2, 4], ["X", "2"], "Dha Kadataka Dha Kadataka Dhin Ta"),
-  odissi("Tripata", [3, 2, 2], ["X", "2", "3"], "Dhei Tathi Naam Tathi Naam Tathi Naam"),
-  odissi("Jhampa", [2, 3, 2, 3], ["X", "2", "0", "3"], "Dhi Naam Dhi Dhi Naam Ti Naam Dhi Dhi Naam"),
-  // The notes give no hand marking for Addatali: each bhaga is taken to open with a clap.
-  odissi("Addatali", [4, 3, 4, 3], ["X", "2", "3", "4"], "Dha Dha Dhi Na Dha Dhi Na Dha Kadataka Dhi Na Tā Dhi Na"),
-  odissi("Adi", [4, 4, 4, 4], ["X", "2", "0", "3"], "Dhei Tathi Naka Thini Naka Thini Naka Thini Tei Tathi Naka Thini Naka Thini Naka Thini"),
+  odissi("Ekatali", [4], ["X"], "Ta Ti Na-terekete Takatini"),
+  odissi("Pahapata", [2, 2], ["X", "0"], "Dheidhina Kitadhina Takatina Kitadhina"),
+  odissi("Khanda Jhampa", [3, 2], ["X", "2"], "Dha-gad Dhati Ndak Dhati Ndak"),
+  odissi("Khemta", [3, 3], ["X", "0"], "Dha Dhina Kita Na Tina Kita"),
+  // The book also gives Jhula as Dhei Dhina Dhei Tak | Dha Tin.
+  odissi("Jhula", [4, 2], ["X", "2"], "Dha Dha Ti Nak Dha Tin"),
+  odissi("Rupak", [2, 4], ["X", "2"], "Dha Kadtak Dha Kadtak Tin Da"),
+  odissi("Tripata", [3, 2, 2], ["X", "2", "3"], "Dha-gad Dhati Ndak Dhati Ndak Dhati Ndak"),
+  odissi("Jhampa", [2, 3, 2, 3], ["X", "2", "0", "3"], "Dhati Nam Dha-kad Dhati Nam Tati Nam Dha-kad Dhati Nam"),
+  odissi("Matha", [2, 2, 2, 2, 2], ["X", "0", "2", "3", "0"], "Dha Kadhi Naka Dhini Taka Dhini Dha Kadhi Naka Dhini"),
+  odissi("Nihsari (variation 2)", [3, 2, 3, 2], ["X", "2", "0", "3"], "Dhak Dhati Nam Dhati Nam Nak Tati Nam Dhati Nam"),
+  odissi("Kuduka", [2, 2, 2, 2, 2, 2], ["X", "0", "2", "0", "3", "4"], "Dhei Kadtak Tin Da Kadtak Dha Tin Da Kadtak Dhina Kita Taka"),
+  odissi("Atta", [4, 4, 2, 2], ["X", "2", "3", "4"], "Dha Kadhi Naka Dhini Dha Kadhi Naka Dhini Taka Dhini Taka Dhini"),
+  odissi("Addatali", [4, 3, 4, 3], ["X", "2", "0", "3"], "Dha Dha Dhi Na Dha Dhi Na Ta Ta Ti Na Ta Ti Na"),
+  odissi("Yati", [3, 4, 3, 4], ["X", "2", "0", "3"], "Dha Dhi Na Dha Dha Dhi Na Ta Ti Na Dha Dha Dhi Na"),
+  odissi("Nihsari", [2, 1, 2, 1, 4, 4], ["X", "0", "2", "0", "3", "4"], "Dha-kda Tathi Ndak Dha-kda Tathi Ndak Dha-kda Dhina Kita Dhini Kidtak Taka-dhina Kita-tadhi Nitadhini"),
+  odissi("Sarimana", [2, 2, 2, 2, 2, 2, 2], ["X", "0", "2", "3", "0", "4", "0"], "Dha Kadhi Naka Dhini Taka Dhini Dha Kadhi Naka Dhini Dha Kadhi Naka Dhini"),
+  odissi("Adi", [4, 4, 4, 4], ["X", "2", "0", "3"], "Dha Kadhi Naka Dhini Dha Kadhi Naka Dhini Na Kati Naka Tini Dha Kadhi Naka Dhini"),
 ];
-
-/** The Sapta talas as the Odissi notes name them, in SULADI's order. */
-const ODISSI_SAPTA = ["Dhruva", "Matya", "Rupaka", "Jhampa", "Triputa", "Ata", "Eka"];
-const ODISSI_JATIS = ["Tishra", "Chatushra", "Khanda", "Mishra", "Sankeerna"];
-const odissiSymbols = (angas: string) => [...angas].join(" ");
-
-/** A Sapta tala in Odissi: built like the Carnatic Suladi tala, with no sollu. */
-function odissiSapta(taIndex: number, jatiIndex: number): Tala {
-  const t = suladi(taIndex, jatiIndex);
-  return {
-    ...t,
-    name: `${ODISSI_JATIS[jatiIndex]} jati ${ODISSI_SAPTA[taIndex]} tala`,
-    bols: t.bols.map(() => ""),
-    symbols: odissiSymbols(SULADI[taIndex].angas),
-  };
-}
 
 /* ---------- Simple ---------- */
 
@@ -320,6 +313,12 @@ const KALAS = [
   { value: 2, label: "Dvikala", hint: "Two sollus a beat" },
   { value: 4, label: "Chaturkala", hint: "Four sollus a beat" },
 ];
+/** Odissi's three, named as in Carnatic: one, two or four bols of the dharana to a beat. */
+const ODISSI_KALAS = [
+  { value: 1, label: "Ekakala", hint: "One bol a beat" },
+  { value: 2, label: "Dvikala", hint: "Two bols a beat" },
+  { value: 4, label: "Chaturkala", hint: "Four bols a beat" },
+];
 /**
  * A Chapu's claps go twice as fast against its sollu: at Dvikala the sollu is recited once in an
  * avartanam, a syllable to each clap or pause; at Ekakala it takes two avartanams, and at Chaturkala
@@ -391,8 +390,8 @@ const FIRST_LIFT: Record<string, number> = { Dhamaar: 1.6 };
 const LOOKAHEAD_MS = 25;
 const SCHEDULE_AHEAD_S = 0.2;
 
-/** Carnatic: Chapu, Suladi or Gati. Odissi: its traditional talas, or the Sapta talas (kept as "suladi"). */
-type Family = "chapu" | "suladi" | "gati" | "traditional";
+/** Carnatic: Chapu, Suladi or Gati. */
+type Family = "chapu" | "suladi" | "gati";
 
 /** How a beat looks in the cycle: its hand action, or a rest. */
 const kindOf = (tala: Tala, b: number) =>
@@ -615,8 +614,7 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
   const system = fixedSystem ?? chosenSystem;
   const [hIndex, setHIndex] = useState<number | null>(() => HINDUSTANI.findIndex((t) => t.name === "Teentaal"));
   // Carnatic starts on Suladi Sapta tala, Chaturasra jati, Triputa: Adi tala. Its Chapu talas start on Misra Chapu.
-  // Odissi starts on its traditional talas.
-  const [family, setFamily] = useState<Family | null>(fixedSystem === "odissi" ? "traditional" : "suladi");
+  const [family, setFamily] = useState<Family | null>("suladi");
   const [odissiIndex, setOdissiIndex] = useState<number | null>(() => ODISSI.findIndex((t) => t.name === "Ekatali"));
   const [chapuIndex, setChapuIndex] = useState<number | null>(() => CHAPU.findIndex((t) => t.name.startsWith("Misra")));
   const [jatiIndex, setJatiIndex] = useState<number | null>(() => JATIS.findIndex((j) => j.name === "Chaturasra"));
@@ -654,7 +652,7 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
   const [cycle, setCycle] = useState(0);
 
   /** The speeds this tala is practised at. The chosen kala is kept from one Carnatic family to the next. */
-  const speeds = isChapu ? [...CHAPU_KALAS, ALL_KALAS] : system === "carnatic" ? [...KALAS, ALL_KALAS] : system === "hindustani" ? [...SPEEDS, ALL_GUNS] : SPEEDS;
+  const speeds = isChapu ? [...CHAPU_KALAS, ALL_KALAS] : system === "carnatic" ? [...KALAS, ALL_KALAS] : system === "hindustani" ? [...SPEEDS, ALL_GUNS] : system === "odissi" ? ODISSI_KALAS : SPEEDS;
   const chosen = speeds.find((s) => s.value === (fixedTempo ? 1 : chosenSpeed)) ?? speeds.find((s) => s.value === 1)!;
   /** All three kalas (or guns) in turn: each with its bols to a beat, and which of them each cycle is in. */
   const kalas =
@@ -682,11 +680,9 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
           ? suladi(suladiIndex, jatiIndex)
           : system === "carnatic" && family === "gati" && jatiIndex !== null && gatiIndex !== null
             ? gati(jatiIndex, gatiIndex)
-          : system === "odissi" && family === "traditional" && odissiIndex !== null
+          : system === "odissi" && odissiIndex !== null
             ? ODISSI[odissiIndex]
-            : system === "odissi" && family === "suladi" && jatiIndex !== null && suladiIndex !== null
-              ? odissiSapta(suladiIndex, jatiIndex)
-              : null;
+            : null;
   /**
    * The tempo's range, and what the laya is divided by. All three keep one tempo, so it follows none of
    * them; in Hindustani it goes as fast as Chaugun does, so that the theka stays as clear as it is there.
@@ -696,12 +692,10 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
   const layaPerBeat = kalas ? 1 : divisor(speed);
   const bpm = fixedTempo ? GATI_BPM : Math.min(highest, Math.max(lowest, Math.round(laya / layaPerBeat)));
   const setBpm = (n: number) => setLaya(n * layaPerBeat);
-  /** Odissi's Sapta talas have no sollu, so they are kept with hand claps only, for now. */
-  const saptaOdissi = system === "odissi" && family === "suladi";
   /** Odissi's choices show only while Odissi is ready. */
   const odissiShown = system === "odissi" && READY.includes("odissi");
-  /** Odissi's traditional talas are kept by tali and khali, its Sapta talas by angas, as in Carnatic. */
-  const handSystem = system === "carnatic" || saptaOdissi ? "carnatic" : "hindustani";
+  /** Odissi's talas are kept by tali and khali. */
+  const handSystem = system === "carnatic" ? "carnatic" : "hindustani";
   const talaKey = tala ? `${tala.name}|${tala.hands.length}` : "";
   /** The beat the 3D hands show while the metronome is stopped. */
   const [handBeat, setHandBeat] = useState(0);
@@ -1100,19 +1094,6 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
         )}
 
         {odissiShown && (
-          <Choice<Family>
-            disabled={locked}
-            label="Tala family"
-            value={family === "chapu" || family === "gati" ? null : family}
-            onChange={setFamily}
-            options={[
-              { value: "traditional", label: "Traditional tala" },
-              { value: "suladi", label: "Sapta tala" },
-            ]}
-          />
-        )}
-
-        {odissiShown && family === "traditional" && (
           <label className="metronome__step metronome__pick">
             <span className="metronome__step-label">Tala</span>
             <select value={odissiIndex ?? ""} disabled={locked} onChange={(e) => setOdissiIndex(Number(e.target.value))}>
@@ -1124,18 +1105,11 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
             </select>
           </label>
         )}
-
-        {odissiShown && family === "suladi" && (
-          <>
-            <Choice disabled={locked} label="Jati" value={jatiIndex} onChange={setJatiIndex} options={ODISSI_JATIS.map((j, i) => ({ value: i, label: j, sub: `Laghu of ${JATIS[i].count}` }))} />
-            <Choice disabled={locked} label="Tala" value={suladiIndex} onChange={setSuladiIndex} options={SULADI.map((t, i) => ({ value: i, label: ODISSI_SAPTA[i], sub: odissiSymbols(t.angas) }))} />
-          </>
-        )}
       </div>
 
       {!tala ? (
         <p className="metronome__status">
-          {(system === "carnatic" || system === "odissi") && family === "suladi"
+          {system === "carnatic" && family === "suladi"
             ? "Choose a Jati and a Tala to start."
             : system === "carnatic" && family === "gati"
               ? "Choose a Jati and a Gati to start."
@@ -1280,7 +1254,7 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
               </div>
               {/* The name alone shows in the bar; the list, opened from anywhere on it, says what each one is. */}
               <label className="tala-player__pick" data-disabled={locked || fixedTempo || undefined}>
-                <span className="tala-player__caption">{kalas && playing ? "All three" : system === "carnatic" ? "Kala" : "Laykari"}</span>
+                <span className="tala-player__caption">{kalas && playing ? "All three" : system === "carnatic" || system === "odissi" ? "Kala" : "Laykari"}</span>
                 <span className="tala-player__value" aria-hidden="true">
                   {kalas && !playing ? (
                     chosen.label
@@ -1304,13 +1278,13 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
               </label>
               {drum && (
                 <div className="tala-player__sound" role="group" aria-label="Sound">
-                  {(saptaOdissi ? VOICES.mardala.filter((v) => v.value === "hands") : VOICES[drum]).map((v) => {
+                  {VOICES[drum].map((v) => {
                     const soon = (recitesTheka(v.value) && !THEKAS[tala.name]) || (v.value === "sollu" && !sollu);
                     return (
                       <button
                         key={v.value}
                         type="button"
-                        aria-pressed={(saptaOdissi ? "hands" : (recitesTheka(voice) && !thekaOn(tala)) || (voice === "sollu" && !solluOn) ? "drum" : voice) === v.value}
+                        aria-pressed={((recitesTheka(voice) && !thekaOn(tala)) || (voice === "sollu" && !solluOn) ? "drum" : voice) === v.value}
                         disabled={locked || soon}
                         onClick={() => {
                           // The recited theka starts at the tempo it was recorded at, where it sounds most natural.
@@ -1329,7 +1303,7 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
             </div>
           </div>
 
-          {offBeat && drum && voice !== "hands" && !saptaOdissi && (
+          {offBeat && drum && voice !== "hands" && (
             <label className="metronome__clap">
               <input type="checkbox" checked={clapOn} disabled={locked} onChange={(e) => setClapOn(e.target.checked)} />
               Clap on every beat
@@ -1416,7 +1390,7 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
           <p className="metronome__status" aria-live="polite">
             {`${playing ? `Cycle ${cycle} · ` : ""}${bpm} beats a minute${kalas ? `, kept the same through all three ${system === "carnatic" ? "kalas" : "laykaris"}` : ` at ${speedNow.label}: ${speedNow.hint.toLowerCase()}`}.${playing ? " Press Stop to change anything." : " Press Play to start."}`}
           </p>
-          {drum === "mardala" && !saptaOdissi && (
+          {drum === "mardala" && (
             // The player's permission to use these strokes comes with this credit.
             <p className="metronome__credit">
               Mardala played by{" "}

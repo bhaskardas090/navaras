@@ -219,7 +219,8 @@ const MRIDANGAM_SYLLABLES: [string, Slot<MridangamStroke>[]][] = [
  * Odissi dharana bols on the Mardala, from Sibasankar Satapathy's recording. It has no made-up sound:
  * a stroke whose recording is missing is silent. dha: both hands; dhin: open bass with the long right
  * tone; na: open ring; ta: the sharp "chanti"; thi: the long right tone; ti: a closed right stroke;
- * ge: open bass; ka: a closed bass stroke.
+ * ge: open bass; ka: a closed bass stroke. A bol may drop its vowels, so "kadtak" is played as
+ * "kadataka" and "ndak" as "nda-ka"; terekete is closed strokes, right, right, left, right.
  */
 const MARDALA_SYLLABLES: [string, Slot<never>[]][] = [
   ["dhai", [slot("dha")]],
@@ -228,6 +229,7 @@ const MARDALA_SYLLABLES: [string, Slot<never>[]][] = [
   ["dhin", [slot("dhin")]],
   ["dhi", [slot("dhin")]],
   ["naam", [slot("na")]],
+  ["nam", [slot("na")]],
   ["nda", [slot("na")]],
   ["na", [slot("na")]],
   ["ni", [slot("na")]],
@@ -236,9 +238,17 @@ const MARDALA_SYLLABLES: [string, Slot<never>[]][] = [
   ["da", [slot("ta")]],
   ["thin", [slot("thi")]],
   ["thi", [slot("thi")]],
+  ["tin", [slot("thi")]],
   ["ti", [slot("ti")]],
+  ["te", [slot("ti")]],
+  ["re", [slot("ti")]],
+  ["d", [slot("ta")]],
   ["ge", [slot("ge")]],
+  ["ga", [slot("ge")]],
   ["ka", [slot("ka")]],
+  ["ki", [slot("ka")]],
+  ["ke", [slot("ka")]],
+  ["k", [slot("ka")]],
 ];
 
 /** Every recording each drum can use: these are the file names to put in public/sounds/{drum}/. */
