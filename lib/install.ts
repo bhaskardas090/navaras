@@ -46,11 +46,31 @@ const write = (key: string, value: string | null) => {
 };
 
 export const markInstalled = () => write(INSTALLED, "1");
+/** Whether a storage event says the app was just installed, or opened, in another tab or window. */
+export const nowInstalled = (e: StorageEvent) => e.key === INSTALLED && e.newValue !== null;
 export const snooze = () => write(SNOOZED, String(Date.now() + SNOOZE_MS));
 export const isSnoozed = () => Number(read(SNOOZED)) > Date.now();
 
+const APP_WINDOW = "(display-mode: standalone)";
 /** Opened from the home screen, not in a browser tab. */
-export const inApp = () => matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+export const inApp = () => matchMedia(APP_WINDOW).matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+/** Calls back when this page moves into the app's own window, as a computer does after installing. */
+export function onAppWindow(changed: () => void) {
+  const q = matchMedia(APP_WINDOW);
+  q.addEventListener("change", changed);
+  return () => q.removeEventListener("change", changed);
+}
+
+/**
+ * For when the app is open: remembers that this device has it, so the website in the same browser stops
+ * offering it, and counts it. An iPhone keeps the app's memory apart from Safari's, so there it can't be passed on.
+ */
+export function openedInApp() {
+  if (!inApp()) return;
+  markInstalled();
+  countInstall();
+}
 
 const isAndroid = () => /Android/i.test(navigator.userAgent);
 // An iPad calls itself a Mac, but no Mac has a touch screen.

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ADMIN_HOME } from "@/lib/admin-email";
+import { InstallButton } from "./InstallApp";
 
 type NavLink = { href: string; label: string; current?: boolean };
 
@@ -119,6 +120,7 @@ export default function Header({
                 Admin
               </Link>
             )}
+            <InstallButton onOpen={() => setOpen(false)} />
             {cta?.label && cta.href && (
               <Link href={cta.href} className="btn btn--saffron" onClick={() => setOpen(false)}>
                 {cta.label}

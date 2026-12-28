@@ -3,11 +3,11 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { HUB_PATH } from "@/lib/content/hub";
-import { PROMPT_EVENT, countInstall, inApp, installWay, isSnoozed, markInstalled, onComputer, snooze, type InstallWay } from "@/lib/install";
+import { PROMPT_EVENT, countInstall, installWay, isSnoozed, markInstalled, nowInstalled, onAppWindow, onComputer, openedInApp, snooze, type InstallWay } from "@/lib/install";
 
-/** Sent on window by the footer's button to open the pop-up. */
+/** Sent on window by the menu's button to open the pop-up. */
 const OPEN_EVENT = "navaras:install-open";
-/** Sent on window once the app is installed, so the footer's button goes too. */
+/** Sent on window once the app is installed, so the menu's button goes too. */
 const DONE_EVENT = "navaras:install-done";
 
 /** How long someone looks at the site, over all its pages, before the pop-up offers itself. */
@@ -41,7 +41,7 @@ export default function InstallApp() {
   }, []);
 
   useEffect(() => {
-    if (inApp()) countInstall();
+    openedInApp();
     const open = () => {
       const now = installWay();
       if (!now || dialog.current?.open) return;
@@ -50,16 +50,28 @@ export default function InstallApp() {
       dialog.current?.showModal();
       openedAt.current = Date.now();
     };
-    const installed = () => {
-      markInstalled();
-      countInstall();
+    const stopOffering = () => {
+      // This tab's own offer is out of date now, and would bring the button back.
       window.__installPrompt = undefined;
       dialog.current?.close();
       window.dispatchEvent(new Event(DONE_EVENT));
     };
+    const installed = () => {
+      markInstalled();
+      countInstall();
+      stopOffering();
+    };
+    const elsewhere = (e: StorageEvent) => nowInstalled(e) && stopOffering();
+    const offWindow = onAppWindow(() => {
+      openedInApp();
+      window.dispatchEvent(new Event(DONE_EVENT));
+    });
     window.addEventListener(OPEN_EVENT, open);
     window.addEventListener("appinstalled", installed);
+    window.addEventListener("storage", elsewhere);
     return () => {
+      offWindow();
+      window.removeEventListener("storage", elsewhere);
       window.removeEventListener(OPEN_EVENT, open);
       window.removeEventListener("appinstalled", installed);
     };
@@ -202,8 +214,8 @@ function ShareIcon() {
   );
 }
 
-/** The footer's way back to the pop-up after "Not now". Only there while the app can be installed. */
-export function InstallButton() {
+/** The header menu's way to the pop-up, also after "Not now". Only there while the app can be installed. */
+export function InstallButton({ onOpen }: { onOpen?: () => void }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const check = () => setShow(installWay() !== null);
@@ -214,7 +226,14 @@ export function InstallButton() {
   }, []);
   if (!show) return null;
   return (
-    <button type="button" className="btn btn--saffron btn--sm install-btn" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
+    <button
+      type="button"
+      className="btn btn--primary"
+      onClick={() => {
+        onOpen?.();
+        window.dispatchEvent(new Event(OPEN_EVENT));
+      }}
+    >
       Get the app
     </button>
   );
