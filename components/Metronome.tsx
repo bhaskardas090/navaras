@@ -9,14 +9,14 @@ import { loadDrum, playBol, stopDrum, type Drum } from "./drums";
 import { THEKAS, ThekaPlayer, loadSollu, loadTheka, solluRecital, thekaBpm, thekaRecitals, type Anga, type Recital } from "./theka";
 import HandGesture from "./HandGesture";
 import FeetStage, { FootChart, beatLabel, stepsOf } from "./FeetStage";
-import HandStage from "./HandStage";
+import HandStage, { type TalaSystem } from "./HandStage";
 import TalaSoon from "./TalaSoon";
 import { TabsLock } from "./Tabs";
 
 /** Systems whose talas are shown; the rest show "coming soon" until theirs are added. */
-const READY: MusicSystem[] = ["hindustani", "carnatic", "odissi", "simple"];
+export const READY: MusicSystem[] = ["hindustani", "carnatic", "odissi", "simple"];
 
-type Tala = {
+export type Tala = {
   name: string;
   /** Beats in each section (Vibhag or Anga); the first beat of each is accented. */
   groups: number[];
@@ -38,7 +38,7 @@ const H_FINGERS = ["Index", "Middle", "Ring", "Little", "Thumb"];
 const count = (size: number, first = "Clap", fingers = FINGERS) => [first, ...Array.from({ length: size - 1 }, (_, i) => fingers[i % fingers.length])];
 
 /** A held or empty beat in a theka: shown, counted, but not sounded. */
-const REST = "–";
+export const REST = "–";
 
 /* ---------- Hindustani ---------- */
 
@@ -52,7 +52,7 @@ const hindustani = (name: string, groups: number[], marks: string[], bols: strin
 });
 
 /** In order of length. Bols keep their accents, which pick the drum stroke (ṭa ≠ ta); they are shown plain. */
-const HINDUSTANI: Tala[] = [
+export const HINDUSTANI: Tala[] = [
   hindustani("Dadra", [3, 3], ["X", "0"], "dhā dhī nā nā tī nā"),
   hindustani("Rupak", [3, 2, 2], ["0", "1", "2"], "tin tin na dhin na dhin na"),
   hindustani("Kaharva", [4, 4], ["X", "0"], "dhā ge na ti na ka dhi na"),
@@ -103,7 +103,7 @@ const chapu = (name: string, sollu: string, pattern: string): Tala => ({
   hands: [...pattern].map((c) => (c === "C" ? "Clap" : "Pause")),
 });
 
-const CHAPU: Tala[] = [
+export const CHAPU: Tala[] = [
   chapu("Tisra Chapu", "ta ki ṭa", "CCP"),
   chapu("Chaturasra Chapu", "ta ka dhi mi", "CPCP"),
   chapu("Khanda Chapu", "ta ka ta ki ṭa", "CPCCP"),
@@ -111,7 +111,7 @@ const CHAPU: Tala[] = [
   chapu("Sankirna Chapu", "ta ka dhi mi ta ka ta ki ṭa", "CPCPCPCCP"),
 ];
 
-const JATIS = [
+export const JATIS = [
   { name: "Tisra", count: 3, sollu: "ta ki ṭa" },
   { name: "Chaturasra", count: 4, sollu: "ta ka dhi mi" },
   { name: "Khanda", count: 5, sollu: "ta ka ta ki ṭa" },
@@ -123,7 +123,7 @@ const JATIS = [
  * I = Laghu, O = Druta, U = Anudruta. `names` are the 35 talas' own names, one for each jati in
  * JATIS order (Tisra, Chaturasra, Khanda, Misra, Sankirna): Chaturasra jati Triputa is Adi tala.
  */
-const SULADI = [
+export const SULADI = [
   { name: "Dhruva", angas: "IOII", names: ["Mani", "Shrikara", "Pramana", "Purna", "Bhuvana"] },
   { name: "Mathya", angas: "IOI", names: ["Sara", "Sama", "Udaya", "Udirna", "Rava"] },
   { name: "Rupaka", angas: "OI", names: ["Chakra", "Patti", "Raja", "Kula", "Bindu"] },
@@ -140,7 +140,7 @@ const ANGA = {
 };
 const symbolsOf = (angas: string) => [...angas].map((a) => ANGA[a as keyof typeof ANGA].symbol).join(" ");
 
-function suladi(taIndex: number, jatiIndex: number): Tala {
+export function suladi(taIndex: number, jatiIndex: number): Tala {
   const t = SULADI[taIndex];
   const j = JATIS[jatiIndex];
   const parts = [...t.angas].map((a) => ANGA[a as keyof typeof ANGA]);
@@ -158,7 +158,7 @@ function suladi(taIndex: number, jatiIndex: number): Tala {
  * Gati: the Laghu of the chosen jati (Eka tala: a clap, then finger counts), with every beat
  * divided by the gati. Chaturasra jati, Tisra gati is four beats of ta ki ṭa.
  */
-function gati(jatiIndex: number, gatiIndex: number): Tala {
+export function gati(jatiIndex: number, gatiIndex: number): Tala {
   const eka = suladi(SULADI.findIndex((t) => t.name === "Eka"), jatiIndex);
   const g = JATIS[gatiIndex];
   return {
@@ -183,7 +183,7 @@ const odissi = (name: string, groups: number[], marks: string[], dharana: string
   hands: groups.flatMap((g, i) => count(g, marks[i] === "0" ? "Wave" : "Clap", FINGERS)),
 });
 
-const ODISSI: Tala[] = [
+export const ODISSI: Tala[] = [
   odissi("Ekatali", [4], ["X"], "Ta Ti Na-terekete Takatini"),
   odissi("Pahapata", [2, 2], ["X", "0"], "Dheidhina Kitadhina Takatina Kitadhina"),
   odissi("Khanda Jhampa", [3, 2], ["X", "2"], "Dha-gad Dhati Ndak Dhati Ndak"),
@@ -267,12 +267,12 @@ const angaLines = (tala: Tala) => {
 
 /* ---------- Player ---------- */
 
-type Voice = "drum" | "hands" | "tatkar" | "padhant" | "sollu";
+export type Voice = "drum" | "hands" | "tatkar" | "padhant" | "sollu";
 /** Tatkar and Padhant recite the theka over the tabla: Tatkar shows the feet, Padhant the hands. */
-const recitesTheka = (voice: Voice) => voice === "tatkar" || voice === "padhant";
+export const recitesTheka = (voice: Voice) => voice === "tatkar" || voice === "padhant";
 
 /** The sound choices for each system, in order. */
-const VOICES: Record<Drum, { value: Voice; label: string; hint: string }[]> = {
+export const VOICES: Record<Drum, { value: Voice; label: string; hint: string }[]> = {
   tabla: [
     { value: "drum", label: "Tabla", hint: "The theka on the tabla" },
     { value: "tatkar", label: "Tatkar", hint: "Kathak footwork, with the tabla and the theka recited" },
@@ -350,7 +350,7 @@ const cyclesWritten = (speed: number) => (Number.isInteger(speed) ? 1 : 2);
  * where the bol before it is held. At 1.5× every beat has three parts and every bol lasts two of them:
  * dha ऽ dhin | ऽ dhin ऽ.
  */
-function partsOf(b: number, speed: number): (number | null)[] {
+export function partsOf(b: number, speed: number): (number | null)[] {
   if (speed === 0.5) return [b % 2 ? null : b / 2];
   if (speed === 1.5) {
     const first = Math.floor(b / 2) * 3;
@@ -372,7 +372,7 @@ const minBpm = (speed: number) => Math.ceil(MIN_LAYA / divisor(speed));
 const maxBpm = (speed: number, tala: Tala | null, voice: Voice) => Math.floor(maxLaya(tala, voice) / divisor(speed));
 
 /** The tempo Gati is held at. */
-const GATI_BPM = 40;
+export const GATI_BPM = 40;
 
 /**
  * How loud a round's first bol is, and the rest, on the drum and in the voice. At a laykari the theka
@@ -391,7 +391,7 @@ const LOOKAHEAD_MS = 25;
 const SCHEDULE_AHEAD_S = 0.2;
 
 /** Carnatic: Chapu, Suladi or Gati. */
-type Family = "chapu" | "suladi" | "gati";
+export type Family = "chapu" | "suladi" | "gati";
 
 /** How a beat looks in the cycle: its hand action, or a rest. */
 const kindOf = (tala: Tala, b: number) =>
@@ -606,10 +606,10 @@ function Choice<T extends string | number>({ label, options, value, onChange, di
 }
 
 /**
- * A tala metronome for lessons: choose a tala, and the beat cells light up in time with the clicks.
- * With `system` set (e.g. inside a Hindustani tab) it offers only that system's talas.
+ * The metronome itself: the chosen tala, its tempo, laykari and sound, and the player that schedules them.
+ * The website's screen is below; the installed app draws its own over the same player (components/app/AppTala.tsx).
  */
-export default function Metronome({ system: fixedSystem, beats }: { system?: MusicSystem; beats?: number }) {
+export function useMetronome({ system: fixedSystem, beats }: { system?: MusicSystem; beats?: number }) {
   const [chosenSystem, setSystem] = useState<MusicSystem | null>(null);
   const system = fixedSystem ?? chosenSystem;
   const [hIndex, setHIndex] = useState<number | null>(() => HINDUSTANI.findIndex((t) => t.name === "Teentaal"));
@@ -695,7 +695,7 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
   /** Odissi's choices show only while Odissi is ready. */
   const odissiShown = system === "odissi" && READY.includes("odissi");
   /** Odissi's talas are kept by tali and khali. */
-  const handSystem = system === "carnatic" ? "carnatic" : "hindustani";
+  const handSystem: TalaSystem = system === "carnatic" ? "carnatic" : "hindustani";
   const talaKey = tala ? `${tala.name}|${tala.hands.length}` : "";
   /** The beat the 3D hands show while the metronome is stopped. */
   const [handBeat, setHandBeat] = useState(0);
@@ -973,6 +973,24 @@ export default function Metronome({ system: fixedSystem, beats }: { system?: Mus
     },
     [],
   );
+
+  return {
+    system, setSystem, hIndex, setHIndex, family, setFamily, odissiIndex, setOdissiIndex, chapuIndex, setChapuIndex, jatiIndex, setJatiIndex, suladiIndex, setSuladiIndex, gatiIndex, setGatiIndex, simpleBeats, setSimpleBeats,
+    fixedTempo, isChapu, voice, setVoice, clapOn, setClapOn, playing, locked, beat, bolNow, bolPos, gatiPos, cycle, handBeat, setHandBeat,
+    speeds, chosen, setSpeed, kalas, kalaNow, speedNow, speed, offBeat, thekaOn, tala, lowest, highest, bpm, setBpm, setLaya, odissiShown, handSystem, drum, sollu, gatiParts, solluOn, root, practisedMs, stop, play,
+  };
+}
+
+/**
+ * A tala metronome for lessons: choose a tala, and the beat cells light up in time with the clicks.
+ * With `system` set (e.g. inside a Hindustani tab) it offers only that system's talas.
+ */
+export default function Metronome({ system: fixedSystem, beats }: { system?: MusicSystem; beats?: number }) {
+  const {
+    system, setSystem, hIndex, setHIndex, family, setFamily, odissiIndex, setOdissiIndex, chapuIndex, setChapuIndex, jatiIndex, setJatiIndex, suladiIndex, setSuladiIndex, gatiIndex, setGatiIndex, simpleBeats, setSimpleBeats,
+    fixedTempo, isChapu, voice, setVoice, clapOn, setClapOn, playing, locked, beat, bolNow, bolPos, gatiPos, cycle, handBeat, setHandBeat,
+    speeds, chosen, setSpeed, kalas, kalaNow, speedNow, speed, offBeat, thekaOn, tala, lowest, highest, bpm, setBpm, setLaya, odissiShown, handSystem, drum, sollu, gatiParts, solluOn, root, practisedMs, stop, play,
+  } = useMetronome({ system: fixedSystem, beats });
 
   /** Under Tatkar, on a tala whose footwork has been added: the step for each beat. */
   const footwork = system === "hindustani" && tala && voice === "tatkar" && thekaOn(tala) && TATKAR[tala.name] ? stepsOf(TATKAR[tala.name]) : null;

@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import InstallApp from "@/components/InstallApp";
 import Intro from "@/components/Intro";
 import PageTransitions from "@/components/PageTransitions";
+import OpenInApp from "@/components/app/OpenInApp";
 import { section } from "@/lib/content/pages";
 import { getLive, isPreviewing } from "@/lib/content/store";
 
@@ -16,6 +17,7 @@ export default async function SiteLayout({ children }: Readonly<{ children: Reac
       <PageTransitions />
       <FirebaseAnalytics />
       <InstallApp />
+      <OpenInApp />
       {preview && (
         <div className="preview-bar" role="status">
           Previewing saved drafts — visitors don’t see these changes yet.
