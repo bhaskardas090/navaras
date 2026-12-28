@@ -713,6 +713,36 @@ button {
   cursor: pointer;
 }
 
+/* A narrow window: closer together, so the whole menu stays on one line. */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .site-nav {
+    padding-inline: 20px;
+  }
+  .nav-links {
+    gap: 15px;
+    white-space: nowrap;
+  }
+  .nav-links .btn {
+    padding: 0 15px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  .site-nav .brand {
+    gap: 8px;
+    font-size: 22px;
+  }
+  .nav-links,
+  .nav-links .btn {
+    font-size: 13px;
+  }
+  .nav-links {
+    gap: 11px;
+  }
+  .nav-links .btn {
+    padding: 0 12px;
+  }
+}
+
 /* The menu slides in from the right, with the toggle staying on top of it as the close button. */
 @media (max-width: 900px) {
   .nav-toggle {
@@ -4129,6 +4159,19 @@ body:has(.reader) .site-footer {
   color: var(--muted);
   font-size: 14px;
 }
+/* The credit of the player whose recording a drum uses. */
+.metronome .metronome__credit {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--gold-soft) 22%, transparent);
+  font-size: 15px;
+}
+.metronome .metronome__credit a {
+  color: var(--maroon, #7a1f3d);
+  font-weight: 600;
+}
 @media (max-width: 540px) {
   .metronome { padding: 14px; }
   .metronome__beat { width: 46px; height: 50px; }
@@ -5492,11 +5535,6 @@ button.metronome__hand:disabled {
 .install-pop__steps svg {
   vertical-align: -3px;
   color: var(--rose);
-}
-.install-btn {
-  position: relative;
-  display: flex;
-  margin: 0 auto 24px;
 }
 @media (prefers-reduced-motion: reduce) {
   .install-pop[open] {

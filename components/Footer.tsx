@@ -3,7 +3,6 @@ import type { Category } from "@/lib/content/hub";
 import { HUB_PATH } from "@/lib/content/hub";
 import FooterBrand from "./FooterBrand";
 import FooterDetails from "./FooterDetails";
-import { InstallButton } from "./InstallApp";
 import NewsletterForm from "./NewsletterForm";
 import { Mandala, Toran, WhatsAppIcon } from "./ui";
 
@@ -71,8 +70,6 @@ export default function Footer({ contact, categories }: { contact: Contact; cate
     <footer id="contact" className="site-footer">
       <Toran />
       <Mandala reverse style={{ right: -260, bottom: -380, width: 720, height: 720 }} />
-      {/* Outside the details, which are closed on phones. */}
-      <InstallButton />
       <FooterDetails>
         <div className="container footer-inner">
           <div className="footer-top">

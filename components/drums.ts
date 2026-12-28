@@ -7,7 +7,7 @@
  * and compressor) so no stroke is harsh.
  */
 
-export type Drum = "tabla" | "mridangam";
+export type Drum = "tabla" | "mridangam" | "mardala";
 
 type Out = { ctx: AudioContext; out: AudioNode };
 
@@ -197,18 +197,6 @@ const TABLA_SYLLABLES: [string, Slot<TablaStroke>[]][] = [
   ["ti", [slot("tin", "tin")]],
   ["tu", [slot("tun", "tun")]],
   ["ra", [slot("ra", "ti")]],
-  // Odissi dharana syllables (Ta Tathi Naka Thini, Dhati Naam, Kadataka…), played on the tabla.
-  ["dhai", [slot("dha", "na", "ge")]],
-  ["dhei", [slot("dha", "na", "ge")]],
-  ["dhe", [slot("dha", "na", "ge")]],
-  ["nda", [slot("dha", "na", "ge")]],
-  ["naam", [slot("na", "na")]],
-  ["tha", [slot("na", "na")]],
-  ["tei", [slot("na", "na")]],
-  ["da", [slot("na", "na")]],
-  ["ni", [slot("na", "na")]],
-  ["thin", [slot("tin", "tin")]],
-  ["thi", [slot("tin", "tin")]],
 ];
 
 /**
@@ -227,10 +215,47 @@ const MRIDANGAM_SYLLABLES: [string, Slot<MridangamStroke>[]][] = [
   ["nu", [slot("chapu", "nam")]],
 ];
 
+/**
+ * Odissi dharana bols on the Mardala, from Sibasankar Satapathy's recording. It has no made-up sound:
+ * a stroke whose recording is missing is silent. dha: both hands; dhin: open bass with the long right
+ * tone; na: open ring; ta: the sharp "chanti"; thi: the long right tone; ti: a closed right stroke;
+ * ge: open bass; ka: a closed bass stroke. A bol may drop its vowels, so "kadtak" is played as
+ * "kadataka" and "ndak" as "nda-ka"; terekete is closed strokes, right, right, left, right.
+ */
+const MARDALA_SYLLABLES: [string, Slot<never>[]][] = [
+  ["dhai", [slot("dha")]],
+  ["dhei", [slot("dha")]],
+  ["dha", [slot("dha")]],
+  ["dhin", [slot("dhin")]],
+  ["dhi", [slot("dhin")]],
+  ["naam", [slot("na")]],
+  ["nam", [slot("na")]],
+  ["nda", [slot("na")]],
+  ["na", [slot("na")]],
+  ["ni", [slot("na")]],
+  ["tei", [slot("ta")]],
+  ["ta", [slot("ta")]],
+  ["da", [slot("ta")]],
+  ["thin", [slot("thi")]],
+  ["thi", [slot("thi")]],
+  ["tin", [slot("thi")]],
+  ["ti", [slot("ti")]],
+  ["te", [slot("ti")]],
+  ["re", [slot("ti")]],
+  ["d", [slot("ta")]],
+  ["ge", [slot("ge")]],
+  ["ga", [slot("ge")]],
+  ["ka", [slot("ka")]],
+  ["ki", [slot("ka")]],
+  ["ke", [slot("ka")]],
+  ["k", [slot("ka")]],
+];
+
 /** Every recording each drum can use: these are the file names to put in public/sounds/{drum}/. */
 export const SAMPLES: Record<Drum, string[]> = {
   tabla: [...new Set(TABLA_SYLLABLES.flatMap(([, slots]) => slots.map((x) => x.sample)))],
   mridangam: [...new Set(MRIDANGAM_SYLLABLES.flatMap(([, slots]) => slots.map((x) => x.sample)))],
+  mardala: [...new Set(MARDALA_SYLLABLES.flatMap(([, slots]) => slots.map((x) => x.sample)))],
 };
 
 /**
@@ -294,7 +319,7 @@ export function loadDrum(ctx: AudioContext, drum: Drum): Promise<void> {
 /** The strokes scheduled or sounding, with when each is struck. */
 const waiting = new WeakMap<AudioContext, Set<{ src: AudioBufferSourceNode; time: number }>>();
 
-function playRecording(ctx: AudioContext, buffer: AudioBuffer, time: number, v: number) {
+function playRecording(ctx: AudioContext, buffer: AudioBuffer, time: number, v: number): GainNode {
   const src = ctx.createBufferSource();
   src.buffer = buffer;
   const g = ctx.createGain();
@@ -306,6 +331,33 @@ function playRecording(ctx: AudioContext, buffer: AudioBuffer, time: number, v: 
   const stroke = { src, time };
   set.add(stroke);
   src.onended = () => set.delete(stroke);
+  return g;
+}
+
+/** The Mardala's heads each stroke is played on: R the right, L the left (bass). */
+const MARDALA_HEADS: Record<string, string> = { dha: "LR", dhin: "LR", na: "R", ta: "R", thi: "R", ti: "R", ge: "L", ka: "L" };
+const ringing = new WeakMap<AudioContext, { gain: GainNode; heads: string; level: number }[]>();
+
+/**
+ * Plays a Mardala stroke, and quietens what still rings on the head it lands on, as the hand does. A
+ * stroke of both hands keeps half its ring when only one of its heads is struck again.
+ */
+function playMardala(ctx: AudioContext, buffer: AudioBuffer, sample: string, time: number, v: number) {
+  const heads = MARDALA_HEADS[sample] ?? "LR";
+  const still: { gain: GainNode; heads: string; level: number }[] = [];
+  for (const r of ringing.get(ctx) ?? []) {
+    const left = [...r.heads].filter((h) => !heads.includes(h)).join("");
+    if (left === r.heads) {
+      still.push(r);
+      continue;
+    }
+    const level = left ? r.level / 2 : 0;
+    r.gain.gain.setTargetAtTime(level, time, 0.035);
+    if (left) still.push({ gain: r.gain, heads: left, level });
+  }
+  const gain = playRecording(ctx, buffer, time, v);
+  still.push({ gain, heads, level: gain.gain.value });
+  ringing.set(ctx, still);
 }
 
 /** Drops the strokes scheduled but not yet struck: the metronome was stopped, perhaps in the middle of a slow tirakita. */
@@ -334,6 +386,12 @@ export function playBol(ctx: AudioContext, drum: Drum, bol: string, time: number
       const at = time + (i * beatS) / strokes.length;
       play(x.sample, at, () => x.synth.forEach((s) => TABLA[s](o, at, v)));
     });
+  } else if (drum === "mardala") {
+    const strokes = strokesOf(bol, MARDALA_SYLLABLES);
+    strokes.forEach((x, i) => {
+      const rec = store?.get(`mardala/${x.sample}`);
+      if (rec) playMardala(ctx, rec, x.sample, time + (i * beatS) / strokes.length, v);
+    });
   } else {
     const strokes = strokesOf(bol, MRIDANGAM_SYLLABLES);
     strokes.forEach((x, i) => {
@@ -345,6 +403,7 @@ export function playBol(ctx: AudioContext, drum: Drum, bol: string, time: number
 
 /** For checks: the recordings a bol is played with, in order. */
 export function strokeNames(drum: Drum, bol: string): string[] {
+  if (drum === "mardala") return strokesOf(bol, MARDALA_SYLLABLES).map((x) => x.sample);
   return (drum === "tabla" ? strokesOf(bol, TABLA_SYLLABLES) : strokesOf(bol, MRIDANGAM_SYLLABLES)).map((x) => x.sample);
 }
 

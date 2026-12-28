@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { HUB_PATH } from "@/lib/content/hub";
+import { APP_ABHYAS, APP_HUB, APP_PATH, APP_TALA } from "@/lib/app/paths";
 import { SITE_NAME } from "@/lib/seo";
 
 /** What a phone needs to install the site as an app: its name, icons and colours. */
@@ -10,7 +10,9 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: SITE_NAME,
     description: "Learn the Natyashastra in simple words, and practise every tala with a free metronome.",
     lang: "en",
-    start_url: "/",
+    // The app opens on its own screens (app/app), not on the website's pages. The id stays "/", so apps
+    // installed before are updated instead of being taken for another app.
+    start_url: APP_PATH,
     scope: "/",
     display: "standalone",
     background_color: "#fbf3e4",
@@ -24,9 +26,9 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Tala metronome", short_name: "Metronome", url: "/tala-metronome" },
-      { name: "Natyashastra Hub", short_name: "Hub", url: HUB_PATH },
-      { name: "Abhyas practice journal", short_name: "Abhyas", url: "/abhyas" },
+      { name: "Tala metronome", short_name: "Metronome", url: APP_TALA },
+      { name: "Natyashastra Hub", short_name: "Hub", url: APP_HUB },
+      { name: "Abhyas practice journal", short_name: "Abhyas", url: APP_ABHYAS },
     ].map((s) => ({ ...s, icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] })),
   };
 }

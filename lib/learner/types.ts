@@ -6,6 +6,9 @@
 /** `phone` is only set for learners who logged in by phone before Google became the only way in. */
 export type Learner = { id: string; name: string; email: string; phone: string };
 
+/** The longest name a learner can choose. */
+export const NAME_LIMIT = 80;
+
 export type QuizRecord = { best: number; last: number; attempts: number; at: number };
 
 export type Progress = {
@@ -26,6 +29,10 @@ export interface LearnerBackend {
   current(): Promise<Learner | null>;
   signInWithGoogle(): Promise<Learner>;
   signOut(): Promise<void>;
+  /** Saves the name the learner chose, and keeps it when they next log in. */
+  rename(learner: Learner, name: string): Promise<Learner>;
+  /** Deletes everything kept for the learner, and their login. It can't be undone. */
+  deleteAccount(): Promise<void>;
   loadProgress(learner: Learner): Promise<Progress>;
   saveProgress(learner: Learner, progress: Progress): Promise<void>;
 }

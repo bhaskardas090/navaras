@@ -17,6 +17,8 @@ type Ctx = {
   progressUnavailable: boolean;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
+  rename: (name: string) => Promise<void>;
+  deleteAccount: () => Promise<void>;
   setRead: (chapterId: string, read: boolean) => void;
   recordQuiz: (quizId: string, pct: number) => void;
   visit: (sectionId: string, chapterId: string) => void;
@@ -53,7 +55,7 @@ export default function LearnerProvider({ children }: { children: React.ReactNod
     if (!l) return;
     try {
       const loaded = await backend.loadProgress(l);
-      if (learnerRef.current !== l) return;
+      if (learnerRef.current?.id !== l.id) return;
       const changes = queued.current;
       const next = changes.reduce((p, fn) => fn(p), loaded);
       queued.current = [];
@@ -62,7 +64,7 @@ export default function LearnerProvider({ children }: { children: React.ReactNod
       if (changes.length) void backend.saveProgress(l, next);
     } catch (e) {
       console.error(e);
-      if (learnerRef.current === l) setProgressUnavailable(true);
+      if (learnerRef.current?.id === l.id) setProgressUnavailable(true);
     }
   }, []);
 
@@ -94,6 +96,19 @@ export default function LearnerProvider({ children }: { children: React.ReactNod
       signInWithGoogle: async () => void adopt(await backend.signInWithGoogle()),
       signOut: async () => {
         await backend.signOut();
+        await adopt(null);
+      },
+      rename: async (name) => {
+        const l = learnerRef.current;
+        if (!l) return;
+        const next = await backend.rename(l, name);
+        // The same person still, so their progress stays as it is.
+        if (learnerRef.current !== l) return;
+        learnerRef.current = next;
+        setLearner(next);
+      },
+      deleteAccount: async () => {
+        await backend.deleteAccount();
         await adopt(null);
       },
       setRead: (id, read) =>
