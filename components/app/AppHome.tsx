@@ -16,7 +16,7 @@ import { Bar, TalaDots, Week, plural } from "./parts";
 const QUICK = [
   { name: "Teentaal", at: "system=hindustani&tala=Teentaal", groups: [4, 4, 4, 4], marks: ["X", "2", "0", "3"] },
   { name: "Adi", at: "system=carnatic&tala=Triputa", groups: [4, 2, 2], marks: ["1", "2", "3"] },
-  { name: "Addatali", at: "system=odissi&tala=Addatali", groups: [4, 3, 4, 3], marks: ["X", "2", "0", "3"] },
+  { name: "Rupaka", at: "system=carnatic&tala=Rupaka", groups: [2, 4], marks: ["1", "2"] },
   { name: "Jhaptaal", at: "system=hindustani&tala=Jhaptaal", groups: [2, 3, 2, 3], marks: ["X", "2", "0", "3"] },
 ];
 

@@ -13,8 +13,9 @@ import HandStage, { type TalaSystem } from "./HandStage";
 import TalaSoon from "./TalaSoon";
 import { TabsLock } from "./Tabs";
 
-/** Systems whose talas are shown; the rest show "coming soon" until theirs are added. */
-export const READY: MusicSystem[] = ["hindustani", "carnatic", "odissi", "simple"];
+/** Systems whose talas are shown; the rest show "coming soon" until theirs are added. Odissi's talas are
+ * written below but hidden for now: add "odissi" here to show them again, on the website and in the app. */
+export const READY: MusicSystem[] = ["hindustani", "carnatic", "simple"];
 
 export type Tala = {
   name: string;

@@ -8,7 +8,7 @@ const PAGES: Record<string, Card> = {
   home: {
     kicker: "Indian classical dance",
     title: "Learn the *Natyashastra*. Keep time in every *tala*.",
-    text: "Dance theory in simple words, and a metronome with real tabla, mridangam and Mardala.",
+    text: "The theory of Indian classical dance in simple words, and a metronome with real tabla and mridangam.",
     pills: ["Natyashastra Hub", "Tala Metronome", "Free"],
     photo: BUILTIN_IMAGES.homeHero,
   },
@@ -22,8 +22,8 @@ const PAGES: Record<string, Card> = {
   tala: {
     kicker: "Tala Metronome",
     title: "Keep time in every *tala*",
-    text: "Hindustani, Carnatic and Odissi talas with real tabla, mridangam and Mardala: see where to clap, count and wave.",
-    pills: ["Teentaal", "Adi Talam", "35 Suladi talas", "17 Odissi talas"],
+    text: "Hindustani and Carnatic talas with real tabla and mridangam: see where to clap, count and wave.",
+    pills: ["Teentaal", "Adi Talam", "35 Suladi talas"],
     photo: "tala",
   },
   abhyas: {
