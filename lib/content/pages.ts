@@ -112,7 +112,7 @@ const landing: PageSchema = {
           k: "text",
           label: "Introduction",
           t: "area",
-          v: "The theory of classical Indian dance, explained in simple words, and a tala metronome with real tabla and mridangam to practise with.",
+          v: "The theory of classical Indian dance, explained in simple words, and a tala metronome with real tabla, mridangam and Mardala to practise with.",
         },
         { k: "b1", label: "First button", t: "text", v: "Explore the Natyashastra Hub" },
         { k: "b1h", label: "First button goes to", t: "text", v: "/natyashastra-hub" },
@@ -131,7 +131,7 @@ const landing: PageSchema = {
           ],
           v: [
             { num: "35", label: "Suladi talas to practise" },
-            { num: "2", label: "Traditions, Hindustani and Carnatic" },
+            { num: "3", label: "Traditions, Hindustani, Carnatic and Odissi" },
             { num: "Free", label: "To read, always" },
           ],
         },
@@ -140,7 +140,7 @@ const landing: PageSchema = {
         { k: "hubText", label: "Hub card: text", t: "text", v: "Rasa, abhinaya, hasta mudras, tala and more, one concept at a time." },
         { k: "talaDev", label: "Metronome card: Devanagari", t: "text", v: "ताल" },
         { k: "talaTitle", label: "Metronome card: title", t: "text", v: "Tala Metronome" },
-        { k: "talaText", label: "Metronome card: text", t: "text", v: "Hindustani and Carnatic talas, played on real tabla and mridangam." },
+        { k: "talaText", label: "Metronome card: text", t: "text", v: "Hindustani, Carnatic and Odissi talas, played on real tabla, mridangam and Mardala." },
       ],
     },
     {
@@ -150,7 +150,7 @@ const landing: PageSchema = {
       fields: [
         { k: "eyebrow", label: "Small label", t: "text", v: "New on Navaras" },
         { k: "kicker", label: "Devanagari line", t: "text", v: "ताल" },
-        { k: "heading", label: "Heading", t: "area", help: HIGHLIGHT_HELP, v: "Practise every *tala* with a real tabla and mridangam." },
+        { k: "heading", label: "Heading", t: "area", help: HIGHLIGHT_HELP, v: "Practise every *tala* with a real tabla, mridangam and Mardala." },
         {
           k: "text",
           label: "Text",
@@ -168,13 +168,13 @@ const landing: PageSchema = {
             { k: "text", label: "Text", t: "text" },
           ],
           v: [
-            { title: "Hindustani & Carnatic", text: "Dadra to Teentaal, the five Chapus and all 35 Suladi talas." },
-            { title: "Real tabla & mridangam", text: "Every bol and sollu played from real drum recordings." },
+            { title: "Hindustani, Carnatic & Odissi", text: "Dadra to Teentaal, the five Chapus, all 35 Suladi talas and 17 Odissi talas." },
+            { title: "Real tabla, mridangam & Mardala", text: "Every bol and sollu played from real drum recordings." },
             { title: "Clap, count and wave", text: "See where each tali, finger and khali falls as the beat moves." },
             { title: "Any speed", text: "Practise at 0.5×, 1×, 2× or 4×, from 30 to 120 beats a minute." },
           ],
         },
-        { k: "soon", label: "Coming soon line", t: "text", v: "Coming soon: Kathakali · Sattriya · Manipuri · Odissi" },
+        { k: "soon", label: "Coming soon line", t: "text", v: "Coming soon: Kathakali · Sattriya · Manipuri" },
         { k: "btn", label: "Button", t: "text", v: "Open the metronome" },
         { k: "btnh", label: "Button goes to", t: "text", v: "/tala-metronome" },
       ],

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s — Navaras",
   },
   description:
-    "Learn the Natyashastra and the theory of Indian classical dance in simple words, and practise every Hindustani and Carnatic tala with a free metronome.",
+    "Learn the Natyashastra and the theory of Indian classical dance in simple words, and practise Hindustani, Carnatic and Odissi talas with a free metronome.",
   openGraph: { siteName: SITE_NAME, locale: "en_IN", type: "website", images: [ogImage("home")] },
   twitter: { card: "summary_large_image", images: ["/og/home"] },
   // The name under the icon on an iPhone's home screen (Android reads app/manifest.ts).

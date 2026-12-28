@@ -7,9 +7,9 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_NAME, SITE_URL, absolute, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Tala Metronome: Free Hindustani and Carnatic Tala Practice",
+  title: "Free Tala Metronome: Hindustani, Carnatic and Odissi",
   description:
-    "Free online tala metronome with real tabla and mridangam. Practise Teentaal, Adi Talam, the Chapu and Suladi talas: see the theka or sollu and where to clap, count and wave.",
+    "Free online tala metronome with real tabla, mridangam and Mardala. Practise Teentaal, Adi Talam, the Suladi talas and 17 Odissi talas, and see where to clap, count and wave.",
   path: "/tala-metronome",
   og: "tala",
 });
@@ -28,7 +28,7 @@ export default function TalaMetronomePage() {
           operatingSystem: "Any (web browser)",
           isAccessibleForFree: true,
           offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-          description: "A free metronome for Indian classical dance: Hindustani and Carnatic talas with real tabla and mridangam, and where to clap, count and wave.",
+          description: "A free metronome for Indian classical dance: Hindustani, Carnatic and Odissi talas with real tabla, mridangam and Mardala, and where to clap, count and wave.",
           publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
         }}
       />

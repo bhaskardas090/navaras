@@ -11,7 +11,7 @@ import { SITE_NAME, SITE_URL, absolute, pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Natyashastra Hub and Tala Metronome",
   description:
-    "Learn the Natyashastra and the theory of Indian classical dance in simple words, and practise every Hindustani and Carnatic tala with a free metronome.",
+    "Learn the Natyashastra and the theory of Indian classical dance in simple words, and practise Hindustani, Carnatic and Odissi talas with a free metronome.",
   path: "/",
 });
 
