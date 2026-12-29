@@ -14,6 +14,22 @@ export const APP_ABOUT = `${APP_PATH}/about`;
 export const APP_PROFILE = `${APP_PATH}/profile`;
 export const APP_WELCOME = `${APP_PATH}/welcome`;
 
+/** The student portal, only in the app: the teacher's students, or a student's own classes. */
+export const APP_CLASS = `${APP_PATH}/class`;
+export const APP_CLASS_ALL = `${APP_CLASS}/all`;
+export const APP_CLASS_SYLLABUS = `${APP_CLASS}/syllabus`;
+export const appClass = (id: string) => `${APP_CLASS}/day?id=${id}`;
+export const teachStudent = (id: string) => `${APP_CLASS}/teach/student?id=${id}`;
+/** `at` opens a class to change, or starts a new one for a student. */
+export const teachClass = (at: { id?: string; student?: string } = {}) => `${APP_CLASS}/teach/class${query(at)}`;
+export const teachSyllabus = (at: { student?: string } = {}) => `${APP_CLASS}/teach/syllabus${query(at)}`;
+/** My files: what the teacher keeps to add to any class. */
+export const TEACH_FILES = `${APP_CLASS}/teach/files`;
+const query = (at: Record<string, string | undefined>) => {
+  const q = new URLSearchParams(Object.entries(at).filter((e): e is [string, string] => Boolean(e[1])));
+  return q.size ? `?${q}` : "";
+};
+
 export const appSection = (s: { slug: string }) => `${APP_HUB}/${s.slug}`;
 export const appItem = (s: { slug: string }, item: { slug: string }) => `${APP_HUB}/${s.slug}/${item.slug}`;
 

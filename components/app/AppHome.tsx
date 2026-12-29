@@ -10,6 +10,7 @@ import { currentSection, nextInSection, sectionStats } from "@/lib/learner/stats
 import { emptyProgress } from "@/lib/learner/types";
 import { Icon } from "./icons";
 import { useJournal } from "./Journal";
+import { Me } from "./portal/shared";
 import { Bar, TalaDots, Week, plural } from "./parts";
 
 /** Talas one tap away, from the traditions that are ready; `at` opens the metronome on that tala. */
@@ -41,6 +42,7 @@ export default function AppHome({ hub, services }: { hub: HubSummary; services: 
             <img src="/images/logo.png" alt="" width={40} height={40} />
             Navaras
           </span>
+          <Me />
           {/* Until we know who is reading, the words wait, so one section never turns into another. */}
           <div className="ap-hero__text" data-wait={!ready || undefined}>
             <span className="ap-hero__kicker">{started ? "Continue reading" : "Start reading"}</span>
