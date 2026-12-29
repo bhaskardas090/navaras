@@ -11,10 +11,10 @@ export const metadata: Metadata = pageMeta({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="24 December 2026">
+    <LegalPage title="Privacy policy" updated="29 December 2026">
       <p>
         Navaras runs the Navaras Dance Company, Navaras Weddings, Navaras Dresses and the Natyashastra Hub. This page explains what information we collect
-        through this website, why we collect it, and what you can ask us to do with it.
+        through this website and our app, why we collect it, and what you can ask us to do with it.
       </p>
 
       <h2>What we collect</h2>
@@ -23,6 +23,11 @@ export default function PrivacyPage() {
         You sign in with your Google account, and we receive your name and email address. If you signed in with your phone number before, we keep that
         number with your account. While you learn, we save your progress: the chapters you mark as read, your quiz scores and the chapter you opened last,
         so you can pick up where you left off.
+      </p>
+      <h3>When you learn with us as a Navaras student</h3>
+      <p>
+        Our app has a private part called My class, only for students of Navaras. Your teacher adds you to it with your name and the email address of your Google
+        account. See <a href="#my-class">My class, for our students</a> below for what we keep there and who can see it.
       </p>
       <h3>When you subscribe to our newsletter</h3>
       <p>
@@ -40,6 +45,33 @@ export default function PrivacyPage() {
         We use Google Analytics to understand how the site is used, such as which pages are visited and roughly where visitors are. It uses cookies and similar
         technology to do this. You can block these cookies in your browser settings; the site still works without them.
       </p>
+
+      <h2 id="my-class">My class, for our students</h2>
+      <p>If you don’t learn with Navaras, this part isn’t about you. If you do, this is what My class keeps:</p>
+      <ul>
+        <li>
+          <strong>From your teacher.</strong> Your name and email address, your syllabus and which topics you have learnt, your classes with what was taught, notes
+          and homework, any note written only to you, and the time and Google Meet link of your next class.
+        </li>
+        <li>
+          <strong>Recordings and files.</strong> A class can have a recording, videos, photos, audio and documents. You may be seen or heard in them.
+        </li>
+        <li>
+          <strong>From you.</strong> The homework you tick as done, and when you opened a class recording.
+        </li>
+        <li>
+          <strong>Who can see it.</strong> Your teacher, and you once you log in. A class given to several students, with its recording and files, can be seen by
+          each of them. Other students can’t see your syllabus, your homework ticks or the notes written only to you.
+        </li>
+        <li>
+          <strong>How files open.</strong> Files kept in My class open through private links that stop working after a few hours. Please don’t share recordings, as
+          other students may be in them.
+        </li>
+        <li>
+          <strong>Other websites.</strong> Some recordings are links to another website, and online classes are held on Google Meet. Their own privacy policies
+          apply there.
+        </li>
+      </ul>
 
       <h2 id="newsletter">Our newsletter</h2>
       <p>The newsletter is an email about new Natyashastra Hub lessons and news from Navaras, including our classes, weddings and dresses.</p>
@@ -68,15 +100,19 @@ export default function PrivacyPage() {
       <h2>How we use it</h2>
       <ul>
         <li>To run your Hub account and keep your progress.</li>
+        <li>To teach our students, and share their classes, syllabus and homework with them.</li>
         <li>To send the newsletter, if you subscribed to it.</li>
         <li>To reply to your bookings, quotes and enquiries.</li>
         <li>To understand how the site is used and improve it.</li>
       </ul>
-      <p>We don’t sell your information, and we don’t share it with anyone except the services below that run the site for us.</p>
+      <p>
+        We don’t sell your information. We share it only with the services below that run the site and the app for us and, in My class, with the students a class was
+        given to.
+      </p>
 
       <h2>Who stores it</h2>
       <p>
-        Accounts, progress and newsletter addresses are stored with Google Firebase, and analytics are handled by Google Analytics. Google processes this
+        Accounts, progress, newsletter addresses and everything uploaded to My class are stored with Google Firebase, and analytics are handled by Google Analytics. Google processes this
         information for us under its own privacy and security terms, and it may be stored on servers outside India.
       </p>
 
@@ -86,16 +122,29 @@ export default function PrivacyPage() {
         note of your newsletter choice for as long as we need it to respect that choice. When you ask us to delete any of these, we delete it.
       </p>
 
+      <p>
+        We keep your My class information until your teacher removes you as a student, or you ask us to delete it. Your name, email address, syllabus, homework
+        ticks and the notes written only to you are then deleted. The classes themselves, with their recordings and files, stay until we delete them, as other
+        students may be using them. If you are in a recording and want it taken down, ask us.
+      </p>
+      <p>
+        My class is separate from your account. Deleting your account doesn’t delete what My class keeps, so please ask us for that too.
+      </p>
+
       <h2>Your choices</h2>
       <p>
-        You can ask us what information we hold about you, ask us to correct it, or ask us to delete your account, your progress or your newsletter
-        subscription. Just <Link href="/contact">contact us</Link> and tell us what you’d like.
+        You can ask us what information we hold about you, ask us to correct it, or ask us to delete your account, your progress, your My class
+        information or your newsletter subscription. Just <Link href="/contact">contact us</Link> and tell us what you’d like.
       </p>
 
       <h2>Children</h2>
       <p>
         Many of our students are children. If a child under 18 uses the Natyashastra Hub, a parent or guardian should set up and supervise the account, and can
         ask us to delete it at any time. They should also decide about the newsletter box when logging in.
+      </p>
+      <p>
+        If your child learns with Navaras, you can ask us what My class keeps about them, ask us not to put up recordings or photos they are in, or ask us to
+        take down or delete what is already there.
       </p>
 
       <h2>Changes</h2>
