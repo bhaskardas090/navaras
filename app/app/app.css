@@ -2424,6 +2424,567 @@ html[data-app-mode] body {
     line-height: 1.2;
     color: var(--mu);
   }
+
+  /* ---------- My class: the student portal ---------- */
+
+  .ap-me {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--card);
+    color: var(--tx);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .ap-hero .ap-me {
+    position: absolute;
+    top: calc(13px + env(safe-area-inset-top, 0px));
+    right: 20px;
+    z-index: 2;
+  }
+  .ap-class__top,
+  .ap-class__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ap-class__top > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .ap-class__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: -6px;
+  }
+  .ap-class__head > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .ap-class__head h1 {
+    font-weight: 700;
+    font-size: 27px;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+  .ap-class__head span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .ap-class__home {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ap-class__form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .ap-class__foot {
+    flex-wrap: wrap;
+  }
+  .ap-class__foot .ap-error {
+    width: 100%;
+  }
+  .ap-class__go {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ap-class__cols,
+  .ap-class__col,
+  .ap-class__list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+  .ap-class__list {
+    gap: 12px;
+  }
+  .ap-class__name {
+    margin: 2px 0;
+    font-weight: 700;
+    font-size: 27px;
+    overflow-wrap: anywhere;
+  }
+  .ap-class__said,
+  .ap-taught p,
+  .ap-topic p {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .ap-class__private {
+    display: flex;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--mu);
+  }
+  .ap-class__warn {
+    padding: 11px 15px;
+    border-radius: 16px;
+    background: var(--bad-bg);
+    font-weight: 600;
+  }
+  .ap-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 24px;
+    background: var(--s1);
+    min-width: 0;
+  }
+  .ap-next__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ap-next__when {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 10px;
+  }
+  .ap-next__when label {
+    min-width: 0;
+  }
+  .ap-next__do {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .ap-next__set strong {
+    display: block;
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .ap-next__set a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .ap-panel > .ap-btn {
+    align-self: flex-start;
+  }
+  .ap-panel .ap-seg {
+    background: var(--bg);
+  }
+  .ap-panel :is(textarea, select, input:is([type="text"], [type="date"], [type="time"])),
+  .ap-topic textarea {
+    background: var(--bg);
+  }
+  .ap-panel :is(select, input:is([type="text"], [type="date"], [type="time"])) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0 16px;
+    border: 1px solid var(--edge);
+    border-radius: 18px;
+    color: var(--tx);
+    font-size: 17px;
+  }
+  .ap-panel [aria-invalid] {
+    border-color: var(--bad);
+  }
+  .ap-panel ::placeholder {
+    color: var(--hint);
+    opacity: 1;
+  }
+
+  .ap-watch {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 96px;
+    padding: 16px 20px;
+    border-radius: 24px;
+    background: var(--card);
+  }
+  .ap-watch > span:first-child {
+    flex: none;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--go);
+    color: var(--on);
+  }
+  .ap-watch strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.2;
+  }
+  .ap-watch small {
+    font-size: 15px;
+    color: var(--card-mu);
+  }
+  .ap-taught {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ap-taught + .ap-taught {
+    padding-top: 14px;
+    border-top: 1px solid var(--ln);
+  }
+  .ap-taught h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .ap-todo label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 54px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--ln);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .ap-todo label:last-child {
+    border-bottom: 0;
+  }
+  .ap-todo input {
+    position: absolute;
+    opacity: 0;
+  }
+  .ap-todo input + span {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--edge);
+    display: grid;
+    place-items: center;
+    color: transparent;
+  }
+  .ap-todo :checked + span {
+    background: var(--go);
+    border-color: var(--go);
+    color: var(--on);
+  }
+  .ap-todo :disabled ~ span {
+    cursor: default;
+  }
+  .ap-todo small {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 400;
+    color: var(--mu);
+  }
+  .ap-todo :focus-visible + span {
+    outline: 3px solid var(--go);
+    outline-offset: 2px;
+  }
+
+  .ap-files {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ap-files li {
+    display: flex;
+    align-items: center;
+    padding-right: 6px;
+    border-radius: 18px;
+    background: var(--bg);
+  }
+  .ap-files li > :is(a, div) {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    padding: 8px 8px 8px 14px;
+  }
+  .ap-files span {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .ap-files strong {
+    display: block;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .ap-files small {
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .ap-files .ap-icon:first-child {
+    color: var(--go);
+  }
+  .ap-files .ap-round .ap-icon {
+    color: inherit;
+  }
+  .ap-find {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ap-find > .ap-quiet:empty {
+    display: none;
+  }
+  .ap-upload {
+    position: relative;
+    cursor: pointer;
+  }
+  .ap-upload input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    font-size: 0;
+    cursor: pointer;
+  }
+  .ap-upload:focus-within {
+    outline: 3px solid var(--go);
+    outline-offset: 2px;
+  }
+
+  .ap-sending {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: var(--bg);
+  }
+  .ap-sending > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ap-sending strong {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .ap-media {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ap-media > [hidden] {
+    display: none;
+  }
+  .ap-media .ap-seg button {
+    flex: 1 1 auto;
+    padding: 0 3px;
+    font-size: clamp(13.5px, 4vw, 15px);
+  }
+  .ap-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ap-photos img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+    background: var(--s2);
+  }
+  .ap-photos[data-one] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ap-photos[data-one] img {
+    aspect-ratio: auto;
+  }
+  .ap-class .audio-player {
+    margin: 0;
+    border-color: var(--edge);
+    border-radius: 18px;
+    background: var(--bg);
+  }
+  .ap-class .audio-player__toggle {
+    background: var(--go);
+    color: var(--on);
+  }
+  .ap-videos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ap-videos figure {
+    margin: 0;
+  }
+  .ap-videos .video-player {
+    margin: 0;
+  }
+  .ap-videos figcaption {
+    margin-top: 8px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .ap-classrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 72px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ln);
+  }
+  .ap-classrow > span:not([class]) {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .ap-classrow strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .ap-classrow small {
+    display: block;
+    font-size: 14.5px;
+    color: var(--mu);
+  }
+  .ap-classrow__day {
+    flex: none;
+    width: 54px;
+    padding: 8px 0 6px;
+    border-radius: 16px;
+    background: var(--s1);
+    text-align: center;
+  }
+  .ap-classrow__day strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 23px;
+    line-height: 1.1;
+  }
+  .ap-classrow__day small {
+    font-size: 13.5px;
+    line-height: 1.2;
+  }
+  .ap-tag {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 2px 11px;
+    border-radius: 12px;
+    background: var(--go);
+    color: var(--on);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .ap-topic {
+    border-bottom: 1px solid var(--ln);
+  }
+  .ap-topic > :is(summary, div:not([class])) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 62px;
+    padding: 8px 0;
+    list-style: none;
+  }
+  .ap-topic summary {
+    cursor: pointer;
+  }
+  .ap-topic summary::-webkit-details-marker {
+    display: none;
+  }
+  .ap-topic summary:focus-visible {
+    outline: 3px solid var(--go);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+  .ap-topic summary > .ap-icon {
+    transition: transform 0.2s;
+  }
+  .ap-topic[open] summary > .ap-icon {
+    transform: rotate(180deg);
+  }
+  .ap-topic :is(summary, div:not([class])) > span:not([class]) {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .ap-topic strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .ap-topic small {
+    font-size: 14.5px;
+    color: var(--mu);
+  }
+  .ap-topic__mark {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--ln);
+    display: grid;
+    place-items: center;
+  }
+  .ap-topic__mark[data-on] {
+    border-color: transparent;
+    background: var(--good-bg);
+    color: var(--gr);
+  }
+  .ap-topic > p {
+    padding: 0 0 16px 50px;
+  }
+  .ap-topicedit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ap-topicedit > div {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ap-topicedit + .ap-topicedit {
+    padding-top: 14px;
+    border-top: 1px solid var(--ln);
+  }
+  .ap-topic .ap-topicedit {
+    padding-bottom: 14px;
+  }
+  .ap-topicedit .ap-check {
+    justify-content: flex-start;
+    min-height: 44px;
+  }
 }
 
 /* ---------- The hands on a phone: the picture gives up height, so that Play is always in sight ---------- */
@@ -2467,6 +3028,13 @@ html[data-app-mode] body {
     }
     .ap-abhyas .ap-streak__add {
       min-height: 48px;
+    }
+    /* A student's classes come before their name and the remove button. */
+    .ap-class__cols--one > .ap-class__col:first-child {
+      display: contents;
+    }
+    .ap-class__last {
+      order: 1;
     }
     .ap-tala .hand-stage {
       grid-template: minmax(136px, 1fr) auto / minmax(0, 1fr);
@@ -2682,6 +3250,43 @@ html[data-app-mode] body {
       padding: 0;
       background: transparent;
       border: 0;
+    }
+
+    /* Profile is in the side menu. */
+    .ap-me {
+      display: none;
+    }
+    .ap-class__go {
+      flex-direction: row;
+    }
+    .ap-class__cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 24px 32px;
+    }
+    .ap-class__head h1 {
+      font-size: 28px;
+    }
+    .ap-class .ap-chips--slide {
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+    }
+    .ap-class > .ap-seg {
+      width: 340px;
+    }
+    .ap-class__foot {
+      position: sticky;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 36px 22px;
+      background: var(--bg);
+    }
+    .ap-class__foot .ap-btn {
+      width: auto;
+      min-width: 300px;
     }
 
     .ap-welcome {
