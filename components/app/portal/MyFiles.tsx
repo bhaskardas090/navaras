@@ -22,35 +22,33 @@ function Library({ files }: { files: PortalFile[] }) {
   const [sort, setSort] = useState<Sort>(NO_SORT);
   const [words, setWords] = useState("");
   const [kind, setKind] = useState<FileKind | "">("");
-  const [only, setOnly] = useState<Sort>(NO_SORT);
+  const [form, setForm] = useState("");
+  const [level, setLevel] = useState("");
   const [changing, setChanging] = useState<PortalFile | null>(null);
   const leave = useUnsaved(uploading);
-  const found = findFiles(files, words, { kind, ...only });
+  const found = findFiles(files, words, { kind, form, level });
 
   return (
     <Screen title="My files" sub="Only you see this" back={APP_CLASS} onBack={leave}>
-      <div className="ap-class__cols">
-        <div className="ap-class__col">
+      <div className="ap-class__cols ap-mine">
+        <div className="ap-class__col ap-mine__add">
           <section className="ap-panel">
             <div>
               <h2>Upload</h2>
               <span className="ap-quiet">Upload once. While adding a class, search for the file and add it.</span>
             </div>
-            <div className="ap-chips ap-chips--gold" role="group" aria-label="What you are uploading">
-              {[false, true].map((x) => (
-                <button key={String(x)} type="button" aria-pressed={padhant === x} disabled={uploading} onClick={() => setPadhant(x)}>
-                  {x ? "Padhant videos" : "Any files"}
-                </button>
-              ))}
-            </div>
             <SortPicker sort={sort} disabled={uploading} onChange={setSort} />
+            <PadhantTick on={padhant} disabled={uploading} onChange={setPadhant} />
             <FilePicker
-              padhant={padhant}
               onAdd={async (f) => {
                 await portal.keepFile({ ...f, ...sort, padhant });
                 void reload();
               }}
-              onBusy={setUploading}
+              onBusy={(on) => {
+                setUploading(on);
+                // Ticked afresh each time, so that the next video isn't taken for Padhant by mistake.
+                if (!on) setPadhant(false);
+              }}
             />
           </section>
           <AddLink />
@@ -67,8 +65,14 @@ function Library({ files }: { files: PortalFile[] }) {
                   </button>
                 ))}
               </div>
-              <SortPicker sort={only} filter onChange={setOnly} />
-              <Files files={found} onEdit={setChanging} />
+              <div className="ap-sort">
+                <Only label="Dance form" list={FORMS} value={form} onChange={setForm} />
+                <Only label="Year or exam" list={LEVELS} value={level} onChange={setLevel} />
+              </div>
+              {/* Another search starts from the top of the list. */}
+              <div key={[words, kind, form, level].join("|")} className="ap-mine__files">
+                <Files files={found} onEdit={setChanging} />
+              </div>
               {!found.length && <span className="ap-quiet">Nothing found. Try another word, or choose All.</span>}
             </>
           ) : (
@@ -83,30 +87,63 @@ function Library({ files }: { files: PortalFile[] }) {
   );
 }
 
-type Sort = Pick<Sorted, "form" | "level">;
-const NO_SORT: Sort = { form: "", level: "" };
+type Sort = Pick<Sorted, "forms" | "levels">;
+const NO_SORT: Sort = { forms: [], levels: [] };
 
-/** Which dance form and year files are for; with `filter`, which of them to show. */
-function SortPicker({ sort, filter, disabled, onChange }: { sort: Sort; filter?: boolean; disabled?: boolean; onChange: (sort: Sort) => void }) {
+/** Which dance forms and years files are for. */
+function SortPicker({ sort, disabled, onChange }: { sort: Sort; disabled?: boolean; onChange: (sort: Sort) => void }) {
   return (
-    <div className="ap-sort">
-      {(
-        [
-          ["form", "Dance form", FORMS, "All"],
-          ["level", "Year or exam", LEVELS, "All"],
-        ] as const
-      ).map(([k, label, list, all]) => (
-        <label key={k}>
-          <span className="ap-label">{label}</span>
-          <select value={sort[k]} disabled={disabled} onChange={(e) => onChange({ ...sort, [k]: e.target.value })}>
-            <option value="">{filter ? all : "Not chosen"}</option>
-            {list.map((x) => (
-              <option key={x}>{x}</option>
-            ))}
-            {filter && <option value={UNSORTED}>Not chosen yet</option>}
-          </select>
-        </label>
-      ))}
+    <>
+      <Several label="Dance form, one or more" list={FORMS} chosen={sort.forms} disabled={disabled} onChange={(forms) => onChange({ ...sort, forms })} />
+      <Several label="Year or exam, one or more" list={LEVELS} chosen={sort.levels} disabled={disabled} onChange={(levels) => onChange({ ...sort, levels })} />
+    </>
+  );
+}
+
+function Several({ label, list, chosen, disabled, onChange }: { label: string; list: string[]; chosen: string[]; disabled?: boolean; onChange: (chosen: string[]) => void }) {
+  return (
+    <div>
+      <span className="ap-label">{label}</span>
+      <div className="ap-chips ap-chips--gold" role="group" aria-label={label}>
+        {list.map((x) => {
+          const on = chosen.includes(x);
+          return (
+            <button key={x} type="button" aria-pressed={on} disabled={disabled} onClick={() => onChange(list.filter((l) => (l === x ? !on : chosen.includes(l))))}>
+              {x}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** Shows only the files for one dance form or year. */
+function Only({ label, list, value, onChange }: { label: string; list: string[]; value: string; onChange: (value: string) => void }) {
+  return (
+    <label>
+      <span className="ap-label">{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">All</option>
+        {list.map((x) => (
+          <option key={x}>{x}</option>
+        ))}
+        <option value={UNSORTED}>Not chosen yet</option>
+      </select>
+    </label>
+  );
+}
+
+function PadhantTick({ on, disabled, onChange }: { on: boolean; disabled?: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <div className="ap-todo">
+      <label>
+        <input type="checkbox" checked={on} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
+        <span aria-hidden="true">
+          <Icon name="check" size={17} width={3.2} />
+        </span>
+        Padhant video
+      </label>
     </div>
   );
 }
@@ -147,7 +184,7 @@ function AddLink() {
         <span className="ap-label">Name</span>
         <input type="text" required autoComplete="off" maxLength={LIMITS.title} value={name} placeholder="What you’ll search for" onChange={(e) => setName(e.target.value)} />
       </label>
-      <SortPicker sort={sort} disabled={busy} onChange={setSort} />
+      {link.trim() && <SortPicker sort={sort} disabled={busy} onChange={setSort} />}
       {error && (
         <p role="alert" className="ap-error">
           {error}
@@ -166,7 +203,7 @@ function Change({ f, onClose }: { f: PortalFile; onClose: () => void }) {
   const { reload } = usePortal();
   const [name, setName] = useState(title(f));
   const [padhant, setPadhant] = useState(Boolean(f.padhant));
-  const [sort, setSort] = useState<Sort>({ form: f.form ?? "", level: f.level ?? "" });
+  const [sort, setSort] = useState<Sort>({ forms: f.forms ?? [], levels: f.levels ?? [] });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const box = useRef<HTMLDialogElement>(null);
@@ -209,23 +246,13 @@ function Change({ f, onClose }: { f: PortalFile; onClose: () => void }) {
           <input type="text" autoComplete="off" required maxLength={LIMITS.title} value={name} disabled={busy} onChange={(e) => setName(e.target.value)} />
         </label>
         <SortPicker sort={sort} disabled={busy} onChange={setSort} />
-        {isVideo(f) && (
-          <div className="ap-todo">
-            <label>
-              <input type="checkbox" checked={padhant} disabled={busy} onChange={(e) => setPadhant(e.target.checked)} />
-              <span aria-hidden="true">
-                <Icon name="check" size={17} width={3.2} />
-              </span>
-              Padhant video
-            </label>
-          </div>
-        )}
+        {isVideo(f) && <PadhantTick on={padhant} disabled={busy} onChange={setPadhant} />}
         {error && (
           <p role="alert" className="ap-error">
             {error}
           </p>
         )}
-        <button type="submit" className="ap-btn ap-btn--big" disabled={busy || !clean || (clean === title(f) && padhant === Boolean(f.padhant) && sort.form === (f.form ?? "") && sort.level === (f.level ?? ""))}>
+        <button type="submit" className="ap-btn ap-btn--big" disabled={busy || !clean || (clean === title(f) && padhant === Boolean(f.padhant) && sort.forms.join() === (f.forms ?? []).join() && sort.levels.join() === (f.levels ?? []).join())}>
           Save
         </button>
         <button type="button" className="ap-btn ap-btn--big ap-btn--soft" disabled={busy} onClick={() => box.current?.close()}>

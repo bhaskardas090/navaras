@@ -6,7 +6,7 @@ import { AudioPlayer, VideoPlayer } from "@/components/MediaPlayer";
 import { useLearner } from "@/components/hub/LearnerProvider";
 import { APP_CLASS, APP_HUB, APP_PATH, APP_PROFILE, APP_TALA, appLogin, toApp } from "@/lib/app/paths";
 import { shift, today } from "@/lib/learner/journal";
-import { KINDS, KIND_NAMES, mediaOf, navarasPath, type PageLink, type Kind, type Media, type Portal, type PortalFile } from "@/lib/portal/types";
+import { FORMS, KINDS, KIND_NAMES, LEVELS, mediaOf, navarasPath, type PageLink, type Kind, type Media, type Portal, type PortalFile } from "@/lib/portal/types";
 import { Icon } from "../icons";
 import { Notice, dateOf, longDay } from "../parts";
 import { usePortal } from "./Portal";
@@ -129,7 +129,7 @@ const kindOf = (type: string) => ({ photo: "Photo", video: "Video", audio: "Audi
 /** A file's name without its ending, for people. */
 export const title = (f: PortalFile) => (f.link ? f.name : f.name.replace(/\.[a-z0-9]{2,4}$/i, ""));
 export const about = (f: PortalFile) =>
-  [f.form, f.level, f.link ? `Link, ${new URL(f.link).hostname.replace(/^www\./, "")}` : `${f.padhant ? "Padhant video" : kindOf(f.type)}, ${size(f.size)}`].filter(Boolean).join(", ");
+  [f.forms?.length === FORMS.length ? "All dance forms" : f.forms?.join(", "), f.levels?.length === LEVELS.length ? "All years" : f.levels?.join(", "), f.link ? `Link, ${new URL(f.link).hostname.replace(/^www\./, "")}` : `${f.padhant ? "Padhant video" : kindOf(f.type)}, ${size(f.size)}`].filter(Boolean).join(", ");
 
 /** The kinds My files can be narrowed to. Images are with the files. */
 export const FILE_KINDS = [
@@ -153,10 +153,11 @@ export const UNSORTED = "none";
 /** The files that have every word typed, in any order, in their name, kind, dance form or year. */
 export function findFiles(files: PortalFile[], words: string, only: { kind?: FileKind | ""; form?: string; level?: string } = {}) {
   const all = words.toLowerCase().split(/\s+/).filter(Boolean);
-  const fits = (want: string | undefined, has: string | undefined) => !want || (want === UNSORTED ? !has : has === want);
+  const fits = (want: string | undefined, has: string[]) => !want || (want === UNSORTED ? !has.length : has.includes(want));
   return files.filter((f) => {
-    const text = [f.name, about(f), ALSO[f.form ?? ""], ALSO[f.level ?? ""]].join(" ").toLowerCase();
-    return (!only.kind || fileKind(f) === only.kind) && fits(only.form, f.form) && fits(only.level, f.level) && all.every((w) => text.includes(w));
+    const sorted = [...(f.forms ?? []), ...(f.levels ?? [])];
+    const text = [f.name, about(f), ...sorted, ...sorted.map((x) => ALSO[x])].join(" ").toLowerCase();
+    return (!only.kind || fileKind(f) === only.kind) && fits(only.form, f.forms ?? []) && fits(only.level, f.levels ?? []) && all.every((w) => text.includes(w));
   });
 }
 

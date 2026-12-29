@@ -2514,6 +2514,24 @@ html[data-app-mode] body {
   .ap-class__list {
     gap: 12px;
   }
+  /* My files: adding and the list of files each scroll by themselves. */
+  .ap-mine__add,
+  .ap-mine__files {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge) transparent;
+  }
+  .ap-mine__add {
+    max-height: 66dvh;
+    border-radius: 24px;
+  }
+  .ap-mine__add > * {
+    flex: none;
+  }
+  .ap-mine__files {
+    max-height: 56dvh;
+    border-radius: 18px;
+  }
   .ap-class__name {
     margin: 2px 0;
     font-weight: 700;
@@ -3277,6 +3295,25 @@ html[data-app-mode] body {
     }
     .ap-class__head h1 {
       font-size: 28px;
+    }
+    /* The two halves fill the window, unless it is too low for that. */
+    @media (min-height: 640px) {
+      .ap-class:has(> .ap-mine) {
+        flex: none;
+        height: 100dvh;
+      }
+      .ap-mine {
+        flex: 1;
+        grid-template-rows: minmax(0, 1fr);
+        min-height: 0;
+      }
+      .ap-mine > * {
+        max-height: 100%;
+      }
+      .ap-mine__files {
+        max-height: none;
+        min-height: 0;
+      }
     }
     .ap-class .ap-chips--slide {
       flex-wrap: wrap;

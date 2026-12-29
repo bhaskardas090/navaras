@@ -15,10 +15,9 @@ export type PortalFile = { id: string; name: string; type: string; size: number;
 export type Sorted = {
   /** A video of a tala being recited. */
   padhant: boolean;
-  /** One of FORMS, or "" when not chosen. */
-  form: string;
-  /** One of LEVELS, or "" when not chosen. */
-  level: string;
+  /** Any of FORMS and of LEVELS, in their order: one file can be for several. */
+  forms: string[];
+  levels: string[];
 };
 export const FORMS = ["Kathak", "Bharatanatyam", "Odissi", "Kuchipudi", "Manipuri", "Mohiniyattam", "Kathakali", "Sattriya", "Other dance form"];
 /** The examination or year a file is for. */
@@ -180,7 +179,10 @@ export function cleanFile(f: Record<string, unknown>): PortalFile | null {
 }
 export function cleanSorted(raw: unknown, f: Pick<PortalFile, "type">): Sorted {
   const r = (raw ?? {}) as Record<string, unknown>;
-  return { padhant: r.padhant === true && isVideo(f), form: FORMS.find((x) => x === r.form) ?? "", level: LEVELS.find((x) => x === r.level) ?? "" };
+  // At first a file had one of each, saved as `form` and `level`.
+  const forms: unknown[] = Array.isArray(r.forms) ? r.forms : [r.form];
+  const levels: unknown[] = Array.isArray(r.levels) ? r.levels : [r.level];
+  return { padhant: r.padhant === true && isVideo(f), forms: FORMS.filter((x) => forms.includes(x)), levels: LEVELS.filter((x) => levels.includes(x)) };
 }
 const cleanFiles = (v: unknown) =>
   list(v, LIMITS.files)
