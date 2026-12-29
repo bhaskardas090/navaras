@@ -164,12 +164,13 @@ function AddStudent({ box }: { box: React.RefObject<HTMLDialogElement | null> })
 
 /** One student: their syllabus, their classes and how the homework went. */
 export function TeachStudent() {
-  const id = useSearchParams().get("id");
+  const params = useSearchParams();
+  const id = params.get("id");
   return (
     <For role="teacher">
       {(data) => {
         const s = data.students.find((x) => x.id === id);
-        return s ? <One key={s.id} s={s} data={data} /> : <Lost what="That student" back={APP_CLASS} />;
+        return s ? <One key={s.id} s={s} data={data} at={params.get("month") ?? ""} /> : <Lost what="That student" back={APP_CLASS} />;
       }}
     </For>
   );
@@ -367,12 +368,12 @@ function Next({ s }: { s: Student }) {
   );
 }
 
-function One({ s, data }: { s: Student; data: Data }) {
+function One({ s, data, at }: { s: Student; data: Data; at: string }) {
   const router = useRouter();
   const { reload } = usePortal();
   const classes = data.classes.filter((c) => c.students.includes(s.id));
   const plan = data.syllabi[s.id];
-  const [month, setMonth] = useState(classes[0] ? monthOf(classes[0].date) : "");
+  const [month, setMonth] = useState(() => (classes.some((c) => monthOf(c.date) === at) ? at : classes[0] ? monthOf(classes[0].date) : ""));
   const [name, setName] = useState(s.name);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -455,7 +456,7 @@ function One({ s, data }: { s: Student; data: Data }) {
                 {classes
                   .filter((c) => !month || monthOf(c.date) === month)
                   .map((c) => (
-                    <ClassRow key={c.id} href={teachClass({ id: c.id })} date={c.date} title={c.title} note={homeworkOf(s, c) || "Nothing added yet"} tag={hasRecording(c) ? undefined : "No recording yet"} />
+                    <ClassRow key={c.id} href={teachClass({ id: c.id, student: s.id })} date={c.date} title={c.title} note={homeworkOf(s, c) || "Nothing added yet"} tag={hasRecording(c) ? undefined : "No recording yet"} />
                   ))}
               </div>
             </>

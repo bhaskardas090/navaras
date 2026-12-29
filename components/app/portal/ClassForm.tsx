@@ -3,16 +3,16 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { APP_CLASS, teachStudent } from "@/lib/app/paths";
-import { today } from "@/lib/learner/journal";
+import { shift, today } from "@/lib/learner/journal";
 import { portal } from "@/lib/portal/client";
 import { KINDS, LIMITS, cleanLink, sameName, taughtOn, type ClassInput, type Kind, type Portal, type PortalClass, type PortalFile } from "@/lib/portal/types";
 import { Icon } from "../icons";
 import { Notice, longDay } from "../parts";
 import { usePortal } from "./Portal";
 import { FilePicker, FromMyFiles, TheoryPicker, Who, shareLabel, useTheory, useUnsaved, useUploads } from "./formparts";
-import { For, Kinds, Lost, Screen, shortDay } from "./shared";
+import { For, Kinds, Lost, Screen, monthOf, shortDay } from "./shared";
 
-/** ?id= changes a class; otherwise a new one, for ?student=. */
+/** ?id= changes a class; otherwise a new one, for ?student=. Either way it goes back to that student. */
 export default function TeachClass() {
   const params = useSearchParams();
   const id = params.get("id");
@@ -89,6 +89,7 @@ function Form({ data, was, student }: { data: Extract<Portal, { role: "teacher" 
   const uploads = useUploads();
   const [error, setError] = useState("");
   const ask = useRef<HTMLDialogElement>(null);
+  const now = today();
   const back = student ? teachStudent(student) : APP_CLASS;
 
   const edit = (fn: (p: ClassInput) => ClassInput) => {
@@ -116,7 +117,7 @@ function Form({ data, was, student }: { data: Extract<Portal, { role: "teacher" 
   const rest = students.filter((s) => d.students.includes(s.id) && !(s.id in d.personal));
   const badLink = cleanLink(d.link) === null;
 
-  const run = async (work: () => Promise<unknown>) => {
+  const run = async (work: () => Promise<unknown>, then = back) => {
     setError("");
     setBusy(true);
     try {
@@ -124,7 +125,7 @@ function Form({ data, was, student }: { data: Extract<Portal, { role: "teacher" 
       uploads.saved();
       setDirty(false);
       await reload();
-      router.replace(back);
+      router.replace(then);
     } catch (e) {
       setError((e as Error).message);
       setBusy(false);
@@ -135,7 +136,8 @@ function Form({ data, was, student }: { data: Extract<Portal, { role: "teacher" 
     void run(async () => {
       const links = await theory.finish();
       await portal.saveClass(was?.id, { ...d, theory: links, homework: homework.split("\n") });
-    });
+      // Opens on the month of this class, which can be an earlier one.
+    }, student && teachStudent(student, monthOf(d.date)));
   };
 
   if (!students.length)
@@ -151,7 +153,7 @@ function Form({ data, was, student }: { data: Extract<Portal, { role: "teacher" 
     <form className="ap-class__form" onSubmit={save}>
       <Screen
         title={was ? "Change this class" : "Add a class"}
-        sub={longDay(d.date)}
+        sub={d.date && longDay(d.date)}
         back={back}
         onBack={leave}
         foot={
@@ -170,6 +172,28 @@ function Form({ data, was, student }: { data: Extract<Portal, { role: "teacher" 
         <div className="ap-class__cols">
           <div className="ap-class__col">
             <section className="ap-panel">
+              <div>
+                <h2>
+                  <label htmlFor="ap-date">Date of the class</label>
+                </h2>
+                <span className="ap-quiet">{was ? "Change it if the class was on another day." : "For a class from another day, choose its date here."}</span>
+              </div>
+              {!was && (
+                <div className="ap-chips ap-chips--gold" role="group" aria-label="Day">
+                  {[
+                    ["Today", now],
+                    ["Yesterday", shift(now, -1)],
+                  ].map(([name, date]) => (
+                    <button key={name} type="button" aria-pressed={d.date === date} onClick={() => set("date", date)}>
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <input id="ap-date" type="date" required value={d.date} onChange={(e) => set("date", e.target.value)} />
+            </section>
+
+            <section className="ap-panel">
               <h2>Who is it for?</h2>
               <Who students={students} chosen={d.students} onChange={(ids) => set("students", ids)} />
             </section>
@@ -179,10 +203,6 @@ function Form({ data, was, student }: { data: Extract<Portal, { role: "teacher" 
               <label>
                 <span className="ap-label">Name of the class</span>
                 <input type="text" required maxLength={LIMITS.title} value={d.title} placeholder="What it was about" onChange={(e) => set("title", e.target.value)} />
-              </label>
-              <label>
-                <span className="ap-label">Day</span>
-                <input type="date" required value={d.date} onChange={(e) => e.target.value && set("date", e.target.value)} />
               </label>
             </section>
 

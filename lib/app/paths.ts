@@ -19,8 +19,9 @@ export const APP_CLASS = `${APP_PATH}/class`;
 export const APP_CLASS_ALL = `${APP_CLASS}/all`;
 export const APP_CLASS_SYLLABUS = `${APP_CLASS}/syllabus`;
 export const appClass = (id: string) => `${APP_CLASS}/day?id=${id}`;
-export const teachStudent = (id: string) => `${APP_CLASS}/teach/student?id=${id}`;
-/** `at` opens a class to change, or starts a new one for a student. */
+/** `month` (YYYY-MM) is the one whose classes are listed first. */
+export const teachStudent = (id: string, month?: string) => `${APP_CLASS}/teach/student?id=${id}${month ? `&month=${month}` : ""}`;
+/** `id` opens a class to change; without it, a new one starts. `student` is whose page it goes back to. */
 export const teachClass = (at: { id?: string; student?: string } = {}) => `${APP_CLASS}/teach/class${query(at)}`;
 export const teachSyllabus = (at: { student?: string } = {}) => `${APP_CLASS}/teach/syllabus${query(at)}`;
 /** My files: what the teacher keeps to add to any class. */
