@@ -104,7 +104,7 @@ export function FromMyFiles({ library, files, onAdd, onRemove }: { library: Port
           enterKeyHint="search"
           autoComplete="off"
           value={words}
-          placeholder="Search by name"
+          placeholder="Name, dance form or year"
           onChange={(e) => setWords(e.target.value)}
           // The form itself isn't finished yet.
           onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
@@ -137,7 +137,7 @@ export function FromMyFiles({ library, files, onAdd, onRemove }: { library: Port
 }
 
 /** Adds photos, video, audio and documents, one after another. With `files`, shows what is added so far, and `children` before the button. */
-export function FilePicker({ files, children, onAdd, onRemove, onBusy }: { files?: PortalFile[]; children?: ReactNode; onAdd: (f: PortalFile) => void | Promise<void>; onRemove?: (id: string) => void; onBusy: (busy: boolean) => void }) {
+export function FilePicker({ files, children, padhant, onAdd, onRemove, onBusy }: { files?: PortalFile[]; children?: ReactNode; /** Only videos, of Padhant. */ padhant?: boolean; onAdd: (f: PortalFile) => void | Promise<void>; onRemove?: (id: string) => void; onBusy: (busy: boolean) => void }) {
   const [now, setNow] = useState<{ name: string; pct: number; at: number; of: number } | null>(null);
   const [error, setError] = useState("");
   const [warn, setWarn] = useState<string[]>([]);
@@ -196,11 +196,11 @@ export function FilePicker({ files, children, onAdd, onRemove, onBusy }: { files
         <>
           <label className="ap-btn ap-btn--soft ap-btn--small ap-upload">
             <Icon name="up" size={19} />
-            Upload files
-            <input type="file" multiple accept={ACCEPT} onChange={(e) => void pick(e.currentTarget)} />
+            {padhant ? "Upload Padhant videos" : "Upload files"}
+            <input type="file" multiple accept={padhant ? "video/*" : ACCEPT} onChange={(e) => void pick(e.currentTarget)} />
           </label>
           <span className="ap-quiet">
-            Photos, video, audio, PDF or Word, up to {MAX_FILE_GB} GB each.{files && " A file uploaded here doesn’t go into My files."}
+            {padhant ? "Videos" : "Photos, video, audio, PDF or Word"}, up to {MAX_FILE_GB} GB each.{files && " A file uploaded here doesn’t go into My files."}
           </span>
         </>
       )}

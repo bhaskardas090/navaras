@@ -10,7 +10,19 @@ import { HUB_PATH } from "@/lib/content/hub";
 export const TEACHER = "Tisha Ma’am";
 
 /** `url` is a private link that works for a few hours. It is made afresh each time the portal loads, never saved. */
-export type PortalFile = { id: string; name: string; type: string; size: number; url?: string; /** Where it leads, when it is a link kept in My files and not a file. */ link?: string };
+export type PortalFile = { id: string; name: string; type: string; size: number; url?: string; /** Where it leads, when it is a link kept in My files and not a file. */ link?: string } & Partial<Sorted>;
+/** How the teacher sorts My files. Kept only there: a class or syllabus gets the file without it. */
+export type Sorted = {
+  /** A video of a tala being recited. */
+  padhant: boolean;
+  /** One of FORMS, or "" when not chosen. */
+  form: string;
+  /** One of LEVELS, or "" when not chosen. */
+  level: string;
+};
+export const FORMS = ["Kathak", "Bharatanatyam", "Odissi", "Kuchipudi", "Manipuri", "Mohiniyattam", "Kathakali", "Sattriya", "Other dance form"];
+/** The examination or year a file is for. */
+export const LEVELS = ["Adya", "Madhya", "Purna", "1st year", "2nd year", "3rd year", "4th year", "5th year"];
 /** The `type` of a link. */
 export const LINK = "link";
 
@@ -165,6 +177,10 @@ export function cleanFile(f: Record<string, unknown>): PortalFile | null {
   if (file.type !== LINK) return mediaOf(file) ? file : null;
   const link = cleanLink(f.link);
   return link ? { ...file, size: 0, link } : null;
+}
+export function cleanSorted(raw: unknown, f: Pick<PortalFile, "type">): Sorted {
+  const r = (raw ?? {}) as Record<string, unknown>;
+  return { padhant: r.padhant === true && isVideo(f), form: FORMS.find((x) => x === r.form) ?? "", level: LEVELS.find((x) => x === r.level) ?? "" };
 }
 const cleanFiles = (v: unknown) =>
   list(v, LIMITS.files)

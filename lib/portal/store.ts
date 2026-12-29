@@ -17,6 +17,7 @@ import {
   cleanFile,
   cleanLink,
   cleanNext,
+  cleanSorted,
   cleanSyllabus,
   mediaOf,
   navarasPath,
@@ -132,7 +133,7 @@ async function readSyllabus(d: Doc): Promise<Syllabus | null> {
 
 async function readLibrary(docs: Doc[]) {
   const all = docs.map((d) => ({ ...(d.data() as PortalFile & { added: number }), id: d.id })).sort((a, b) => b.added - a.added);
-  return withLinks(all.map(({ id, name, type, size, link }) => ({ id, name, type, size, ...(link && { link }) })));
+  return withLinks(all.map((f) => ({ id: f.id, name: f.name, type: f.type, size: f.size, ...(f.link && { link: f.link }), ...cleanSorted(f, f) })));
 }
 
 const readStudent = (d: Doc): Student => {
@@ -366,16 +367,18 @@ export async function keepFile(raw: unknown) {
   if (!f) return isLink ? "Give the link a name." : WRONG_FILE;
   if (!isLink && (!fileId(f.id) || !(await stored(f.id).exists())[0])) return "That file didn’t finish uploading. Please try again.";
   const { id, ...rest } = f;
-  await library().doc(id).set({ ...rest, added: Date.now() });
+  await library().doc(id).set({ ...rest, ...cleanSorted(r, f), added: Date.now() });
   return { id };
 }
 
-export async function renameFile(id: string, raw: unknown) {
-  const v = (raw as { name?: unknown } | null)?.name;
-  const name = typeof v === "string" ? v.trim().slice(0, 160) : "";
+/** A new name, and how it is sorted. */
+export async function changeFile(id: string, raw: unknown) {
+  const r = (raw ?? {}) as { name?: unknown };
+  const name = typeof r.name === "string" ? r.name.trim().slice(0, 160) : "";
   if (!name) return "Write a name.";
-  if (!fileId(id) || !(await library().doc(id).get()).exists) return NO_FILE;
-  await library().doc(id).update({ name });
+  const f = fileId(id) && ((await library().doc(id).get()).data() as PortalFile | undefined);
+  if (!f) return NO_FILE;
+  await library().doc(id).update({ name, ...cleanSorted(raw, f) });
 }
 
 /** Takes it out of My files. The file itself is deleted only when no class or syllabus has it. */

@@ -1,6 +1,6 @@
 import { compressImage } from "@/lib/compress-image";
 import { auth } from "@/lib/firebase";
-import { LINK, MAX_FILE_GB, WRONG_FILE, typeOf, type ClassInput, type PageLink, type Kind, type NextClass, type Portal, type PortalFile, type SyllabusInput } from "./types";
+import { LINK, MAX_FILE_GB, WRONG_FILE, typeOf, type ClassInput, type PageLink, type Kind, type NextClass, type Portal, type PortalFile, type Sorted, type SyllabusInput } from "./types";
 
 /** Calls the portal's API as the person logged in. */
 async function call<T>(path: string, method = "GET", body?: string): Promise<T> {
@@ -62,8 +62,8 @@ export const portal = {
   note: (id: string, what: { done?: string[]; watched?: true }) => send("/mine", "POST", { id, ...what }),
   /** My files. */
   keepFile: (f: PortalFile) => send("/library", "POST", f),
-  keepLink: (link: string, name: string) => send("/library", "POST", { type: LINK, link, name }),
-  renameFile: (id: string, name: string) => send(`/library/${id}`, "PUT", { name }),
+  keepLink: (link: string, name: string, sorted: Partial<Sorted>) => send("/library", "POST", { ...sorted, type: LINK, link, name }),
+  changeFile: (id: string, name: string, sorted: Sorted) => send(`/library/${id}`, "PUT", { ...sorted, name }),
   forgetFile: (id: string) => send(`/library/${id}`, "DELETE"),
   /** Sends a file in pieces, photos made smaller first. A lost connection is tried again from the last piece that arrived. */
   async upload(picked: File, onProgress: (pct: number) => void, stop: AbortSignal): Promise<PortalFile> {

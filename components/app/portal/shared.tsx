@@ -128,25 +128,35 @@ const size = (bytes: number) => (bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toF
 const kindOf = (type: string) => ({ photo: "Photo", video: "Video", audio: "Audio", document: type === "application/pdf" ? "PDF" : "Word file" })[mediaOf({ type }) ?? "document"];
 /** A file's name without its ending, for people. */
 export const title = (f: PortalFile) => (f.link ? f.name : f.name.replace(/\.[a-z0-9]{2,4}$/i, ""));
-export const about = (f: PortalFile) => (f.link ? `Link, ${new URL(f.link).hostname.replace(/^www\./, "")}` : `${kindOf(f.type)}, ${size(f.size)}`);
+export const about = (f: PortalFile) =>
+  [f.form, f.level, f.link ? `Link, ${new URL(f.link).hostname.replace(/^www\./, "")}` : `${f.padhant ? "Padhant video" : kindOf(f.type)}, ${size(f.size)}`].filter(Boolean).join(", ");
 
-/** The kinds My files can be narrowed to. */
+/** The kinds My files can be narrowed to. Images are with the files. */
 export const FILE_KINDS = [
   ["document", "Files"],
-  ["photo", "Images"],
+  ["padhant", "Padhant"],
   ["video", "Videos"],
   ["audio", "Audio"],
   ["link", "Links"],
 ] as const;
 export type FileKind = (typeof FILE_KINDS)[number][0];
-const fileKind = (f: PortalFile): FileKind => (f.link ? "link" : (mediaOf(f) ?? "document"));
+function fileKind(f: PortalFile): FileKind {
+  const media = mediaOf(f);
+  return f.link ? "link" : f.padhant ? "padhant" : media === "video" || media === "audio" ? media : "document";
+}
 
-/** The files whose name or kind has every word typed, in any order. */
-export function findFiles(files: PortalFile[], words: string, kind: FileKind | "" = "") {
+/** Other ways of writing what a file is sorted under, so that a search finds it either way. */
+const ALSO: Record<string, string> = { Bharatanatyam: "bharatnatyam", "1st year": "first", "2nd year": "second", "3rd year": "third", "4th year": "fourth", "5th year": "fifth" };
+/** For narrowing My files to those with no dance form, or no year, chosen yet. */
+export const UNSORTED = "none";
+
+/** The files that have every word typed, in any order, in their name, kind, dance form or year. */
+export function findFiles(files: PortalFile[], words: string, only: { kind?: FileKind | ""; form?: string; level?: string } = {}) {
   const all = words.toLowerCase().split(/\s+/).filter(Boolean);
+  const fits = (want: string | undefined, has: string | undefined) => !want || (want === UNSORTED ? !has : has === want);
   return files.filter((f) => {
-    const text = `${f.name} ${about(f)}`.toLowerCase();
-    return (!kind || fileKind(f) === kind) && all.every((w) => text.includes(w));
+    const text = [f.name, about(f), ALSO[f.form ?? ""], ALSO[f.level ?? ""]].join(" ").toLowerCase();
+    return (!only.kind || fileKind(f) === only.kind) && fits(only.form, f.form) && fits(only.level, f.level) && all.every((w) => text.includes(w));
   });
 }
 
@@ -275,7 +285,7 @@ export function Files({ files, onRemove, onEdit }: { files: PortalFile[]; onRemo
         const screen = plain && f.link ? toApp(navarasPath(f.link) ?? "") : null;
         const words = (
           <>
-            <Icon name={MEDIA_ICONS[fileKind(f)]} size={23} />
+            <Icon name={MEDIA_ICONS[f.link ? "link" : (mediaOf(f) ?? "document")]} size={23} />
             <span>
               <strong>{f.name}</strong>
               <small>{about(f)}</small>

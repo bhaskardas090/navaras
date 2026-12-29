@@ -2320,7 +2320,7 @@ html[data-app-mode] body {
     margin-top: 8px;
   }
   .ap-name input,
-  .ap-ask input {
+  .ap-ask :is(input, select) {
     width: 100%;
     min-height: 50px;
     padding: 0 16px;
@@ -2746,6 +2746,16 @@ html[data-app-mode] body {
   }
   .ap-files .ap-round .ap-icon {
     color: inherit;
+  }
+  .ap-sort {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 8px;
+  }
+  /* Room for "Bharatanatyam" on a narrow phone. */
+  .ap-sort label select {
+    padding: 0 4px 0 8px;
+    font-size: 16px;
   }
   .ap-find {
     display: flex;
